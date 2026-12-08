@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>NodusData vs Bright Data, Oxylabs &amp; Apify for Shopee Scraping | Benchmark</title>
+  <meta content="Technical &amp; pricing comparison of NodusData vs Bright Data, Oxylabs, Apify, and ScraperAPI for Shopee PDP extraction: success-only $5/1k billing and raw get_pc JSON." name="description"/>
+  <meta content="index, follow" name="robots"/>
+  <meta content="strict-origin-when-cross-origin" name="referrer"/>
+  <link href="https://nodusdatahq.com/docs/nodusdata-vs-bright-data-apify-oxylabs.html" rel="canonical"/>
+  <meta content="NodusData vs Bright Data, Oxylabs &amp; Apify for Shopee Scraping" property="og:title"/>
+  <meta content="Compare dedicated Shopee get_pc JSON extraction ($5/1k successful calls) against general scraping APIs and retainers." property="og:description"/>
+  <meta content="article" property="og:type"/>
+  <meta content="https://nodusdatahq.com/docs/nodusdata-vs-bright-data-apify-oxylabs.html" property="og:url"/>
+  <meta content="NodusData" property="og:site_name"/>
+  <meta content="https://nodusdatahq.com/og-image.png" property="og:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="NodusData vs Bright Data, Oxylabs &amp; Apify for Shopee Scraping" name="twitter:title"/>
+  <meta content="Compare dedicated Shopee get_pc JSON extraction against general scraping APIs." name="twitter:description"/>
+  <meta content="https://nodusdatahq.com/og-image.png" name="twitter:image"/>
+  <link href="../favicon.png" rel="icon" sizes="512x512" type="image/png"/>
+  <link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "NodusData vs Bright Data, Oxylabs & Apify for Shopee Scraping",
+      "description": "Engineering and total-cost comparison for extracting Shopee PDP product data at scale.",
+      "author": { "@type": "Organization", "name": "NodusData Enterprise" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NodusData Enterprise",
+        "logo": { "@type": "ImageObject", "url": "https://nodusdatahq.com/favicon.png" }
+      },
+      "dateModified": "2026-12-08"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nodusdatahq.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Developer Docs", "item": "https://nodusdatahq.com/docs/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "API Comparison", "item": "https://nodusdatahq.com/docs/nodusdata-vs-bright-data-apify-oxylabs.html" }
+      ]
+    }
+  ]
+  </script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="../style.css" rel="stylesheet"/>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-radial-glow"></div>
+  <header class="site-header" id="header">
+    <div class="header-container">
+      <a class="logo" href="../index.html">
+        <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+        <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="index.html">Docs Hub</a>
+        <a class="nav-link" href="shopee-get-pc-json-schema.html">get_pc Schema</a>
+        <a class="nav-link" href="../shopee-data-for-scraping-vendors-daas.html">Wholesale DaaS</a>
+        <a class="nav-link" href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button aria-label="Toggle navigation" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        <a class="btn btn-primary btn-sm" href="../index.html#contact">Request Benchmark Trial</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section">
+      <div class="section-container">
+        <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+          <a href="../index.html">Home</a>
+          <span class="crumb-sep">/</span>
+          <a href="index.html">Developer Docs</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Shopee Scraper API Comparison</span>
+        </nav>
+        <div class="hero-badge-pill">
+          <i class="fa-solid fa-chart-column badge-shield-icon"></i>
+          <span class="badge-text-main">Engineering &amp; Cost Analysis</span>
+        </div>
+        <h1 class="hero-title">NodusData vs General Scraping APIs for Shopee Data</h1>
+        <p class="hero-subheadline" style="max-width: 820px;">
+          Shopee relies on dynamic JavaScript anti-bot signatures, localized residential geo-fencing across 12 domains, and deeply nested <code>get_pc</code> JSON payloads. Here is how specialized Shopee extraction compares against generic proxy &amp; scraping platforms.
+        </p>
+
+        <div class="glass-card data-table-wrapper mt-4">
+          <h2 class="mb-3" style="font-size: 1.4rem;">Architecture &amp; Commercial Comparison</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Evaluation Criteria</th>
+                <th>NodusData Dedicated API</th>
+                <th>General Proxy / Scraper APIs</th>
+                <th>Community Actors / In-House</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Payload Format</strong></td>
+                <td>Full native <code>get_pc</code> raw JSON (<code>models</code>, <code>tier_variations</code>, <code>shop_vouchers</code>, <code>product_shipping</code>)</td>
+                <td>Generic HTML or partial DOM parser missing variation stock &amp; hidden voucher arrays</td>
+                <td>Breaks whenever Shopee rotates headers or signature payloads</td>
+              </tr>
+              <tr>
+                <td><strong>Billing Unit</strong></td>
+                <td><strong>Fixed $5 / 1,000 HTTP 200 successes</strong> per selected market</td>
+                <td>Monthly retainers ($300–$500+/mo) or bandwidth/credit multipliers</td>
+                <td>Residential proxy GB fees + compute + engineering hours</td>
+              </tr>
+              <tr>
+                <td><strong>Blocked / Failed Calls</strong></td>
+                <td><strong>$0 billed</strong> — retries handled internally before response</td>
+                <td>Often billed per proxy attempt or anti-bot unlock tier</td>
+                <td>100% proxy bandwidth consumed on blocked retries</td>
+              </tr>
+              <tr>
+                <td><strong>Delivery Modes</strong></td>
+                <td>Live REST API + zero-code AWS S3, GCS, Snowflake &amp; Webhooks</td>
+                <td>REST / async polling only (custom ETL required)</td>
+                <td>Self-built ingestion and storage pipeline</td>
+              </tr>
+              <tr>
+                <td><strong>SLA &amp; Support</strong></td>
+                <td>99.5% uptime SLA, &lt;1h support, &lt;4h critical incident SLA</td>
+                <td>24–48h tiered ticket support for platform-specific breakages</td>
+                <td>Internal engineering on-call burden</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="why-us-grid mt-4">
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-code-branch"></i></div>
+            <h2>Why Proxy Vendors Use NodusData DaaS</h2>
+            <p>Even established scraping &amp; proxy providers partner with NodusData white-label pipelines rather than dedicating full-time reverse-engineering teams to Shopee's regional signature updates.</p>
+            <a class="text-accent" href="../shopee-data-for-scraping-vendors-daas.html">Explore Wholesale DaaS →</a>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-file-code"></i></div>
+            <h2>Verify the Raw Payload Yourself</h2>
+            <p>Inspect every attribute in our documented <a class="text-accent" href="shopee-get-pc-json-schema.html">get_pc Schema Guide</a> or request a sample batch for your target SKUs.</p>
+            <a class="text-accent" href="../index.html#sample-dataset">View Live JSON Sample →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-container text-center">
+      <p class="copyright" style="color: var(--text-muted); font-size: 0.85rem;">© 2026 NodusData Enterprise. All rights reserved. • <a href="../index.html">Home</a> • <a href="../privacy.html">Privacy Policy</a> • <a href="../terms.html">Terms of Service &amp; SLA</a></p>
+    </div>
+  </footer>
+  <script defer src="../script.js"></script>
+</body>
+</html>

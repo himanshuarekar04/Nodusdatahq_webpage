@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Developer Documentation &amp; API Reference | NodusData</title>
+  <meta content="NodusData technical documentation: Shopee get_pc JSON schema reference, price scaling formulas, Python &amp; cURL quickstarts, and scraping API benchmarks." name="description"/>
+  <meta content="index, follow" name="robots"/>
+  <meta content="strict-origin-when-cross-origin" name="referrer"/>
+  <link href="https://nodusdatahq.com/docs/index.html" rel="canonical"/>
+  <meta content="Developer Documentation &amp; API Reference | NodusData" property="og:title"/>
+  <meta content="Shopee get_pc JSON schema reference, endpoint parameters, and scraping API benchmarks." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://nodusdatahq.com/docs/index.html" property="og:url"/>
+  <meta content="NodusData" property="og:site_name"/>
+  <meta content="https://nodusdatahq.com/og-image.png" property="og:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Developer Documentation &amp; API Reference | NodusData" name="twitter:title"/>
+  <meta content="Shopee get_pc JSON schema reference, endpoint parameters, and scraping API benchmarks." name="twitter:description"/>
+  <meta content="https://nodusdatahq.com/og-image.png" name="twitter:image"/>
+  <link href="../favicon.png" rel="icon" sizes="512x512" type="image/png"/>
+  <link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nodusdatahq.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Developer Docs", "item": "https://nodusdatahq.com/docs/index.html" }
+    ]
+  }
+  </script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="../style.css" rel="stylesheet"/>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-radial-glow"></div>
+  <header class="site-header" id="header">
+    <div class="header-container">
+      <a class="logo" href="../index.html">
+        <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+        <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="shopee-get-pc-json-schema.html">get_pc Schema</a>
+        <a class="nav-link" href="nodusdata-vs-bright-data-apify-oxylabs.html">API Benchmarks</a>
+        <a class="nav-link" href="../about.html">About</a>
+        <a class="nav-link" href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button aria-label="Toggle navigation" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        <a class="btn btn-primary btn-sm" href="../index.html#contact">Get API Key</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section">
+      <div class="section-container">
+        <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+          <a href="../index.html">Home</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Developer Documentation</span>
+        </nav>
+        <div class="hero-badge-pill">
+          <i class="fa-solid fa-book-open badge-shield-icon"></i>
+          <span class="badge-text-main">NodusData Engineering Docs</span>
+        </div>
+        <h1 class="hero-title">Developer Documentation &amp; Schema Guides</h1>
+        <p class="hero-subheadline" style="max-width: 780px;">
+          Technical specifications, raw <code>get_pc</code> JSON field dictionaries, REST endpoint authentication, and architecture comparisons for engineering teams building on NodusData.
+        </p>
+
+        <div class="docs-grid mt-4">
+          <article class="doc-card glass-card">
+            <div>
+              <div class="mode-badge-pill"><i class="fa-solid fa-code"></i> SCHEMA REFERENCE</div>
+              <h2 class="mt-3" style="font-size: 1.35rem;">Shopee <code>get_pc</code> Raw JSON Schema Guide</h2>
+              <p class="mt-3">Complete reference for <code>data.item</code>, <code>models[]</code>, <code>tier_variations[]</code>, <code>product_price</code>, <code>product_shipping</code>, <code>shop_vouchers[]</code>, and Shopee's <code>/ 100000</code> integer price scaling.</p>
+            </div>
+            <a class="btn btn-primary btn-block" href="shopee-get-pc-json-schema.html">Read Schema Guide <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="doc-card glass-card">
+            <div>
+              <div class="mode-badge-pill cyan-pill"><i class="fa-solid fa-scale-balanced"></i> ARCHITECTURE BENCHMARK</div>
+              <h2 class="mt-3" style="font-size: 1.35rem;">NodusData vs Bright Data, Oxylabs &amp; Apify</h2>
+              <p class="mt-3">Side-by-side engineering comparison of billing models (success-only vs per-attempt), raw <code>get_pc</code> variation fidelity, anti-bot maintenance, and TCO per 1M SKUs.</p>
+            </div>
+            <a class="btn btn-secondary btn-block" href="nodusdata-vs-bright-data-apify-oxylabs.html">View Comparison <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="doc-card glass-card">
+            <div>
+              <div class="mode-badge-pill"><i class="fa-solid fa-globe"></i> REGIONAL ENDPOINTS</div>
+              <h2 class="mt-3" style="font-size: 1.35rem;">12 Dedicated Shopee Market APIs</h2>
+              <p class="mt-3">Explore endpoint parameters, local currencies, shipping nuances, and sample responses across LATAM (BR, MX, AR), SEA (SG, MY, TH, PH, VN, ID, KH, LA), and Taiwan.</p>
+            </div>
+            <a class="btn btn-secondary btn-block" href="../index.html#markets">Browse Regional APIs <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+        </div>
+
+        <div class="code-block-card glass-card mt-4">
+          <h2>Quickstart: Authenticated REST Request</h2>
+          <p class="mt-3 mb-3">All dedicated regional endpoints share a unified REST pattern authenticated via Bearer token.</p>
+          <pre>curl -X GET "https://api.nodusdatahq.com/v1/shopee/product?market=br&amp;item_id=26544750990&amp;shop_id=440707495" \
+  -H "Authorization: Bearer YOUR_NODUSDATA_API_KEY" \
+  -H "Accept: application/json"</pre>
+          <div class="related-links-grid">
+            <a class="related-link-pill" href="../shopee-brazil-api.html">Shopee Brazil API</a>
+            <a class="related-link-pill" href="../shopee-indonesia-api.html">Shopee Indonesia API</a>
+            <a class="related-link-pill" href="../shopee-taiwan-api.html">Shopee Taiwan API</a>
+            <a class="related-link-pill" href="../amazon-scraper-api.html">Amazon Scraper API</a>
+            <a class="related-link-pill" href="../tiktok-shop-api.html">TikTok Shop API</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-container text-center">
+      <p class="copyright" style="color: var(--text-muted); font-size: 0.85rem;">© 2026 NodusData Enterprise. All rights reserved. • <a href="../index.html">Home</a> • <a href="../privacy.html">Privacy Policy</a> • <a href="../terms.html">Terms of Service &amp; SLA</a></p>
+    </div>
+  </footer>
+  <script defer src="../script.js"></script>
+</body>
+</html>

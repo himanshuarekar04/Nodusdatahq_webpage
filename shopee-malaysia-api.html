@@ -1,403 +1,473 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Shopee Malaysia Scraper API &amp; Data Feed | NodusData</title>
-<meta content="High-speed Shopee Malaysia Scraper API for shopee.com.my. Extract live prices in MYR (RM), stock, seller metrics, and raw JSON payloads." name="description"/>
-<meta content="Shopee Malaysia product API, Shopee Malaysia product data, Shopee Malaysia pricing API, shopee.com.my scraper API, Shopee Malaysia raw JSON, NodusData Shopee Malaysia" name="keywords"/>
-<meta content="index, follow, noarchive" name="robots"/>
-<link href="https://nodusdatahq.com/shopee-malaysia-api.html" rel="canonical"/>
-<meta content="Shopee Malaysia Scraper API &amp; Data Feed | NodusData" property="og:title"/>
-<meta content="High-speed Shopee Malaysia Scraper API for shopee.com.my. Extract live prices in MYR (RM), stock, seller metrics, and raw JSON payloads." property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="https://nodusdatahq.com/shopee-malaysia-api.html" property="og:url"/>
-<script type="application/ld+json">
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Shopee Malaysia Scraper API &amp; Data Feed | NodusData</title>
+  <meta content="High-speed Shopee Malaysia Scraper API for shopee.com.my. Extract live MYR (RM) prices, East/West MY shipping, variations &amp; get_pc JSON at $5 / 1k." name="description"/>
+  <meta content="index, follow" name="robots"/>
+  <meta content="strict-origin-when-cross-origin" name="referrer"/>
+  <link href="https://nodusdatahq.com/shopee-malaysia-api.html" rel="canonical"/>
+  <meta content="Shopee Malaysia Scraper API &amp; Data Feed | NodusData" property="og:title"/>
+  <meta content="High-speed Shopee Malaysia Scraper API for shopee.com.my. Extract live MYR (RM) prices, East/West MY shipping, variations &amp; get_pc JSON at $5 / 1k." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://nodusdatahq.com/shopee-malaysia-api.html" property="og:url"/>
+  <meta content="NodusData" property="og:site_name"/>
+  <meta content="https://nodusdatahq.com/og-image.png" property="og:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Shopee Malaysia Scraper API &amp; Data Feed | NodusData" name="twitter:title"/>
+  <meta content="High-speed Shopee Malaysia Scraper API for shopee.com.my. Extract live MYR (RM) prices, East/West MY shipping, variations &amp; get_pc JSON at $5 / 1k." name="twitter:description"/>
+  <meta content="https://nodusdatahq.com/og-image.png" name="twitter:image"/>
+  <script type="application/ld+json">
   [
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Shopee Malaysia PDP Data Extraction API",
-      "provider": {
-        "@type": "Organization",
-        "name": "NodusData Enterprise",
-        "url": "https://nodusdatahq.com/"
-      },
-      "serviceType": "E-Commerce Market Data API",
-      "areaServed": "Malaysia",
-      "description": "Dedicated REST API for Shopee Malaysia (shopee.com.my). Extracts live prices in MYR (RM), stock levels, seller ratings, and raw PDP JSON.",
-      "offers": {
-        "@type": "Offer",
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Shopee Malaysia PDP Data Extraction API",
+    "provider": {
+      "@type": "Organization",
+      "name": "NodusData Enterprise",
+      "url": "https://nodusdatahq.com/"
+    },
+    "serviceType": "E-Commerce Market Data API",
+    "areaServed": "Malaysia",
+    "description": "Dedicated REST API for Shopee Malaysia (shopee.com.my). Extracts live prices in MYR (RM), stock levels, seller ratings, and raw PDP get_pc JSON.",
+    "offers": {
+      "@type": "Offer",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
         "price": "5.00",
         "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "5.00",
-          "priceCurrency": "USD",
-          "unitText": "1,000 successful requests"
+        "unitText": "1,000 successful requests"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the Shopee Malaysia API bypass anti-bot security?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "NodusData operates localized residential proxy routing for shopee.com.my combined with automated session signature resolution to maintain a 99.5% availability SLA without CAPTCHAs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What product data fields are extracted from shopee.com.my?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The API returns the complete native get_pc JSON payload including item_id, shop_id, title, pricing in MYR (RM), models[] variations, tier_variations[], product_shipping channels, product_review metrics, and shop_vouchers[]."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do shipping fees differ between West and East Malaysia in Shopee MY data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Shopee Malaysia calculates separate shipping channels for Peninsular vs. Sabah/Sarawak addresses; our product_shipping payload exposes all active carrier channels and fee tiers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is the Shopee Malaysia API priced?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fixed rate of $5.00 USD per 1,000 successful HTTP 200 requests for your dedicated market endpoint. Blocked or failed retries cost $0."
         }
       }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How does the Shopee Malaysia API bypass anti-bot security?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "NodusData operates a distributed residential proxy pool in Malaysia combined with automated TLS fingerprint spoofing to guarantee 99.9% uptime without IP blocks or CAPTCHAs."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What product data fields are available for Shopee Malaysia?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The API extracts item_id, shop_id, full title, product_price in MYR (RM), price_before_discount, model variation arrays, stock levels, rating_star, historical_sold, and active shop vouchers."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the cost structure for the Shopee Malaysia API?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Fixed rate of USD 5 per 1,000 successful requests. Failed attempts are never billed."
-          }
-        }
-      ]
-    }
-  ]
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://nodusdatahq.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Regional Shopee APIs",
+        "item": "https://nodusdatahq.com/#markets"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Shopee Malaysia API",
+        "item": "https://nodusdatahq.com/shopee-malaysia-api.html"
+      }
+    ]
+  }
+]
   </script>
-<link href="favicon.png" rel="icon" sizes="512x512" type="image/png"/>
-<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="favicon.png" rel="shortcut icon"/>
-<link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<link href="style.css" rel="stylesheet"/>
+  <link href="favicon.png" rel="icon" sizes="512x512" type="image/png"/>
+  <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="favicon.ico" rel="alternate icon"/>
+  <link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="bg-radial-glow"></div>
-<header class="site-header" id="header">
-<div class="top-announcement-bar">
-<div class="announcement-container">
-<span class="announcement-badge"><i class="fa-solid fa-earth-asia"></i> DEDICATED MY MARKET API</span>
-<span class="announcement-text"><strong>Shopee Malaysia (shopee.com.my) dedicated API</strong> at fixed $5 / 1k successful requests!</span>
-<a class="announcement-link" href="#contact">Get Malaysia API Key <i class="fa-solid fa-arrow-right"></i></a>
-</div>
-</div>
-<div class="header-container">
-<a class="logo" href="index.html">
-<div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
-<span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
-</a>
-<nav class="main-nav" id="main-nav">
-<a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> All Markets</a>
-<a class="nav-link" href="#features">Features</a>
-<a class="nav-link" href="#code-samples">Code Examples</a>
-<a class="nav-link" href="#data-fields">Data Fields</a>
-<a class="nav-link" href="#faq">FAQ</a>
-<a class="nav-link" href="#contact">Contact</a>
-</nav>
-<div class="header-actions">
-<button aria-label="Toggle navigation" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
-<a class="btn btn-primary btn-nav-contact" href="#contact">Get Malaysia API Key</a>
-</div>
-</div>
-</header>
-<main>
-<!-- Hero Section -->
-<section class="hero-section" id="hero">
-<div class="hero-container">
-<div class="hero-left">
-<div class="hero-badge-pill">
-<i class="fa-solid fa-flag badge-shield-icon"></i>
-<span class="badge-text-main">Shopee Malaysia (shopee.com.my)</span>
-<span class="badge-dot-sep">•</span>
-<span class="badge-text-sub">Southeast Asia Region</span>
-</div>
-<h1 class="hero-title">Shopee Malaysia Scraper API &amp; Live Data Feed (MY)</h1>
-<p class="hero-subheadline">
-            Extract high-frequency live <strong>Shopee Malaysia product data</strong> from <code>shopee.com.my</code>. Gain instant access to live prices in MYR (RM), real-time stock levels, seller ratings, historical sales volume, and complete native <code>get_pc</code> raw JSON payloads at a fixed cost of <strong>$5 per 1,000 successful API calls</strong>.
-          </p>
-<div class="hero-cta-group">
-<a class="btn btn-primary btn-hero-primary" href="#contact">
-<span>Get Malaysia API Key ($5 / 1k)</span>
-<i class="fa-solid fa-arrow-right"></i>
-</a>
-<a class="btn btn-secondary btn-hero-secondary" href="index.html#sample-dataset">
-<i class="fa-solid fa-file-lines"></i>
-<span>View Sample Dataset</span>
-</a>
-</div>
-</div>
-<div class="hero-right text-center">
-<div class="glass-card" style="padding: 2rem;">
-<div style="display: flex; flex-direction: column; gap: 1.25rem;">
-<div class="metric-item" style="border:none; padding:0;">
-<div class="metric-icon-wrapper"><i class="fa-solid fa-bullseye"></i></div>
-<div class="metric-text-group"><div class="metric-number">99.9%</div><div class="metric-subtitle">Live Payload Accuracy</div></div>
-</div>
-<div class="metric-item" style="border:none; padding:0;">
-<div class="metric-icon-wrapper"><i class="fa-solid fa-bolt"></i></div>
-<div class="metric-text-group"><div class="metric-number">&lt; 350ms</div><div class="metric-subtitle">Average Latency (MY)</div></div>
-</div>
-<div class="metric-item" style="border:none; padding:0;">
-<div class="metric-icon-wrapper"><i class="fa-solid fa-coins"></i></div>
-<div class="metric-text-group"><div class="metric-number">$5 / 1,000</div><div class="metric-subtitle">Fixed Rate, Zero Hidden Fees</div></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Technical Overview Section -->
-<section class="section" id="features">
-<div class="section-container">
-<div class="section-header text-center">
-<div class="section-tag">ENGINEERING &amp; CAPABILITIES</div>
-<h2 class="section-title">Built for Enterprise Data Extraction on Shopee Malaysia</h2>
-<p class="section-subtitle">Shopee Malaysia employs aggressive anti-bot protection including Akamai Bot Manager and custom JS challenges. NodusData resolves all protection automatically.</p>
-</div>
-<div class="why-us-grid">
-<div class="why-us-card glass-card">
-<div class="mode-badge-pill"><i class="fa-solid fa-shield-halved"></i> ANTI-BOT BYPASS</div>
-<h3 class="mt-3">Residential Proxy Rotation in Malaysia</h3>
-<p>Our localized proxy networks in Malaysia route all API requests through clean local IP pools, bypassing geographical blocking, CAPTCHAs, and rate limits transparently.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="mode-badge-pill cyan-pill"><i class="fa-solid fa-code"></i> RAW DATA</div>
-<h3 class="mt-3">Native get_pc PDP Raw JSON</h3>
-<p>Receive unparsed, untruncated Shopee Malaysia product metadata including multi-tier model variations, stock counts per variant, seller badge statuses, and discount vouchers.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="mode-badge-pill"><i class="fa-solid fa-chart-line"></i> PRICE INTELLIGENCE</div>
-<h3 class="mt-3">Live Price &amp; Currency Tracking</h3>
-<p>Track dynamic repricing in MYR (RM), seller-level flash discounts, bundle deals, and regional shipping fee calculations across all categories on shopee.com.my.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="mode-badge-pill cyan-pill"><i class="fa-solid fa-server"></i> HIGH THROUGHPUT</div>
-<h3 class="mt-3">Massive Parallel Scraping Pipelines</h3>
-<p>Scale your data collection to millions of daily requests with auto-scaling infrastructure, sub-second response times, and 99.9% uptime SLA commitments.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- Code Examples Section -->
-<section class="section" id="code-samples">
-<div class="section-container">
-<div class="section-header text-center">
-<div class="section-tag">DEVELOPER INTEGRATION</div>
-<h2 class="section-title">Integrate Shopee Malaysia API in Minutes</h2>
-<p class="section-subtitle">Fetch real-time Shopee Malaysia product listings using standard HTTP GET requests in any backend language.</p>
-</div>
-<div class="glass-card" style="padding: 2rem; border-radius: 16px;">
-<h3 style="color: var(--text-primary); margin-bottom: 1rem;"><i class="fa-solid fa-terminal text-accent"></i> cURL Request Example</h3>
-<pre style="background: rgba(0,0,0,0.5); padding: 1.25rem; border-radius: 8px; overflow-x: auto; color: #a9b7c6; font-family: monospace; font-size: 0.9rem;">
-curl -X GET "https://api.nodusdatahq.com/v1/shopee/product?market=my&amp;item_id=123456789&amp;shop_id=98765432"   -H "Authorization: Bearer YOUR_NODUSDATA_API_KEY"   -H "Accept: application/json"
-          </pre>
-<h3 style="color: var(--text-primary); margin-top: 1.5rem; margin-bottom: 1rem;"><i class="fa-brands fa-python text-accent"></i> Python Request Example</h3>
-<pre style="background: rgba(0,0,0,0.5); padding: 1.25rem; border-radius: 8px; overflow-x: auto; color: #a9b7c6; font-family: monospace; font-size: 0.9rem;">
-import requests
+  <div class="bg-grid"></div>
+  <div class="bg-radial-glow"></div>
+  <header class="site-header" id="header">
+    <div class="top-announcement-bar">
+      <div class="announcement-container">
+        <span class="announcement-badge"><i class="fa-solid fa-earth-americas"></i> DEDICATED MY MARKET API</span>
+        <span class="announcement-text"><strong>Shopee Malaysia (shopee.com.my) dedicated API</strong> at fixed $5 / 1k successful requests!</span>
+        <a class="announcement-link" href="#contact">Get Malaysia API Key <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="header-container">
+      <a class="logo" href="index.html">
+        <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+        <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> All Markets</a>
+        <a class="nav-link" href="#features">Local Capabilities</a>
+        <a class="nav-link" href="#code-samples">Code &amp; Payload</a>
+        <a class="nav-link" href="#data-fields">Schema</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button aria-label="Toggle navigation" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        <a class="btn btn-primary btn-nav-contact" href="#contact">Get Malaysia API Key</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section" id="hero">
+      <div class="hero-container">
+        <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep">/</span>
+          <a href="index.html#markets">Regional Shopee APIs</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Shopee Malaysia API</span>
+        </nav>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-badge-pill">
+              <i class="fa-solid fa-flag badge-shield-icon"></i>
+              <span class="badge-text-main">Shopee Malaysia (shopee.com.my)</span>
+              <span class="badge-dot-sep">•</span>
+              <span class="badge-text-sub">Southeast Asia Region</span>
+            </div>
+            <h1 class="hero-title">Shopee Malaysia Scraper API &amp; Live Data Feed (MY)</h1>
+            <p class="hero-subheadline">
+              Extract high-frequency live <strong>Shopee Malaysia product data</strong> from <code>shopee.com.my</code>. Access real-time prices in <strong>MYR (RM)</strong>, variant stock levels, seller ratings, and complete native <code>get_pc</code> raw JSON payloads at a fixed cost of <strong>$5 per 1,000 successful requests</strong>.
+            </p>
+            <div class="hero-cta-group">
+              <a class="btn btn-primary btn-hero-primary" href="#contact">
+                <span>Get Malaysia API Key ($5 / 1k)</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a class="btn btn-secondary btn-hero-secondary" href="#code-samples">
+                <i class="fa-solid fa-code"></i>
+                <span>View MY JSON Sample</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-right text-center">
+            <div class="glass-card p-4">
+              <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                <div class="metric-item" style="border:none; padding:0;">
+                  <div class="metric-icon-wrapper"><i class="fa-solid fa-bullseye"></i></div>
+                  <div class="metric-text-group"><div class="metric-number">99.8%+</div><div class="metric-subtitle">MY Payload Accuracy</div></div>
+                </div>
+                <div class="metric-item" style="border:none; padding:0;">
+                  <div class="metric-icon-wrapper"><i class="fa-solid fa-bolt"></i></div>
+                  <div class="metric-text-group"><div class="metric-number">240ms avg</div><div class="metric-subtitle">Response Time (shopee.com.my)</div></div>
+                </div>
+                <div class="metric-item" style="border:none; padding:0;">
+                  <div class="metric-icon-wrapper"><i class="fa-solid fa-coins"></i></div>
+                  <div class="metric-text-group"><div class="metric-number">$5 / 1,000</div><div class="metric-subtitle">Success-Only Billing (MYR (RM))</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-api_url = "https://api.nodusdatahq.com/v1/shopee/product"
-headers = {"Authorization": "Bearer YOUR_NODUSDATA_API_KEY"}
-params = {
-    "market": "my",
-    "domain": "shopee.com.my",
-    "item_id": "123456789",
-    "shop_id": "98765432"
-}
+    <section class="section" id="features">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">LOCALIZED MY EXTRACTION</div>
+          <h2 class="section-title">Malaysia Marketplace Nuances: West vs. East MY Shipping &amp; SPayLater</h2>
+          <p class="section-subtitle">Shopee Malaysia spans high-density Klang Valley logistics and cross-sea Sabah/Sarawak fulfillment with bilingual EN/BM listings:</p>
+        </div>
+        <div class="why-us-grid">
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3>West MY vs. Sabah/Sarawak Freight</h3>
+          <p>Parses <code>product_shipping</code> fee differentials across Peninsular Malaysia and East Malaysia delivery zones.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-wallet"></i></div>
+          <h3>SPayLater &amp; Payday Sale Tracking</h3>
+          <p>Captures monthly 25th Payday &amp; double-digit campaign discounts plus active store vouchers.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-language"></i></div>
+          <h3>Bilingual EN / Bahasa Melayu Catalogs</h3>
+          <p>Preserves UTF-8 Malay/English titles, <code>tier_variations</code> translations, and local attribute specs.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>MY Residential Proxy Routing</h3>
+          <p>Dedicated Malaysian IPs prevent Singapore/global redirects and return localized RM prices.</p>
+        </div>
+        </div>
+      </div>
+    </section>
 
-response = requests.get(api_url, headers=headers, params=params)
-data = response.json()
-print("Product Title:", data.get("name"))
-print("Price (MYR (RM)):", data.get("price"))
-          </pre>
-</div>
-</div>
-</section>
-<!-- Data Fields Table Section -->
-<section class="section" id="data-fields">
-<div class="section-container">
-<div class="section-header text-center">
-<div class="section-tag">SCHEMA DEFINITION</div>
-<h2 class="section-title">Extracted Data Fields for Shopee Malaysia</h2>
-<p class="section-subtitle">Complete breakdown of extracted attributes returned in the JSON payload.</p>
-</div>
-<div class="glass-card" style="padding: 1.5rem; overflow-x: auto;">
-<table style="width: 100%; border-collapse: collapse; color: var(--text-secondary); font-size: 0.9rem;">
-<thead>
-<tr style="border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left;">
-<th style="padding: 0.75rem 1rem; color: var(--text-primary);">Field Name</th>
-<th style="padding: 0.75rem 1rem; color: var(--text-primary);">Data Type</th>
-<th style="padding: 0.75rem 1rem; color: var(--text-primary);">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td style="padding: 0.75rem 1rem;"><code>item_id</code></td><td style="padding: 0.75rem 1rem;">Integer</td><td style="padding: 0.75rem 1rem;">Unique Shopee Malaysia product ID</td></tr>
-<tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td style="padding: 0.75rem 1rem;"><code>shop_id</code></td><td style="padding: 0.75rem 1rem;">Integer</td><td style="padding: 0.75rem 1rem;">Unique seller merchant ID on shopee.com.my</td></tr>
-<tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td style="padding: 0.75rem 1rem;"><code>name</code></td><td style="padding: 0.75rem 1rem;">String</td><td style="padding: 0.75rem 1rem;">Full listing title in local language</td></tr>
-<tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td style="padding: 0.75rem 1rem;"><code>price</code></td><td style="padding: 0.75rem 1rem;">Float / Integer</td><td style="padding: 0.75rem 1rem;">Current selling price in MYR (RM)</td></tr>
-<tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td style="padding: 0.75rem 1rem;"><code>price_before_discount</code></td><td style="padding: 0.75rem 1rem;">Float / Integer</td><td style="padding: 0.75rem 1rem;">Original list price prior to discount</td></tr>
-<tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td style="padding: 0.75rem 1rem;"><code>stock</code></td><td style="padding: 0.75rem 1rem;">Integer</td><td style="padding: 0.75rem 1rem;">Live available quantity in warehouse</td></tr>
-<tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td style="padding: 0.75rem 1rem;"><code>historical_sold</code></td><td style="padding: 0.75rem 1rem;">Integer</td><td style="padding: 0.75rem 1rem;">Total units sold historically on shopee.com.my</td></tr>
-<tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td style="padding: 0.75rem 1rem;"><code>rating_star</code></td><td style="padding: 0.75rem 1rem;">Float</td><td style="padding: 0.75rem 1rem;">Average star rating out of 5.0</td></tr>
-<tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td style="padding: 0.75rem 1rem;"><code>models[]</code></td><td style="padding: 0.75rem 1rem;">Array[Object]</td><td style="padding: 0.75rem 1rem;">Variation breakdown (SKU ID, size/color, price, stock)</td></tr>
-<tr><td style="padding: 0.75rem 1rem;"><code>shop_vouchers[]</code></td><td style="padding: 0.75rem 1rem;">Array[Object]</td><td style="padding: 0.75rem 1rem;">Active seller discount vouchers and promo codes</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-<!-- FAQ Section -->
-<section class="section" id="faq">
-<div class="section-container">
-<div class="section-header text-center">
-<div class="section-tag">FREQUENTLY ASKED QUESTIONS</div>
-<h2 class="section-title">Shopee Malaysia API FAQs</h2>
-<p class="section-subtitle">Common technical and pricing questions answered.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 1rem; max-width: 800px; margin: 0 auto;">
-<div class="glass-card" style="padding: 1.5rem;">
-<h4 style="color: var(--text-primary); margin-bottom: 0.5rem;"><i class="fa-solid fa-circle-question text-accent"></i> How fast is the Shopee Malaysia API?</h4>
-<p style="color: var(--text-secondary); font-size: 0.95rem;">Average response times range between 250ms and 450ms. High-speed caching is available for unchanged product listings to accelerate batch lookups.</p>
-</div>
-<div class="glass-card" style="padding: 1.5rem;">
-<h4 style="color: var(--text-primary); margin-bottom: 0.5rem;"><i class="fa-solid fa-circle-question text-accent"></i> Am I charged if a request fails or times out?</h4>
-<p style="color: var(--text-secondary); font-size: 0.95rem;">No. NodusData operates on a strict success-only billing model. You are only billed $5 per 1,000 HTTP 200 responses containing valid product data payloads.</p>
-</div>
-<div class="glass-card" style="padding: 1.5rem;">
-<h4 style="color: var(--text-primary); margin-bottom: 0.5rem;"><i class="fa-solid fa-circle-question text-accent"></i> Can I request custom data delivery formats like S3 CSV or Webhooks?</h4>
-<p style="color: var(--text-secondary); font-size: 0.95rem;">Yes. In addition to standard REST API endpoint access, we support automated cloud pipeline exports directly to your AWS S3, Google Cloud Storage, or custom Webhook receivers.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- Contact & Lead Form Section -->
-<section class="section contact-section" id="contact">
-<div class="section-container">
-<div class="contact-card glass-card">
-<div class="contact-grid">
-<div class="contact-info">
-<div class="section-tag">MY DEDICATED API ACCESS</div>
-<h2 class="contact-title">Request Shopee Malaysia API Key</h2>
-<p class="contact-text">Dedicated single-market REST API for <strong>Shopee Malaysia (shopee.com.my)</strong>. Fixed rate of <strong>$5 per 1,000 successful requests</strong> ($0 charge for failed requests).</p>
-<div class="contact-email-wrapper">
-<span class="email-label">Official Email</span>
-<div class="email-display-box">
-<i class="fa-regular fa-envelope"></i>
-<!--email_off--><span class="email-text">contact@nodusdatahq.com</span><!--/email_off-->
-</div>
-</div>
-<div class="contact-sla-badge"><i class="fa-regular fa-clock"></i> Guaranteed response under 1 hour</div>
-</div>
-<div class="contact-action-col">
-<form class="modal-form" id="my-form">
-<div class="form-group">
-<label for="my-form-name">Your Name</label>
-<input id="my-form-name" name="name" placeholder="Name or Company" required="" type="text"/>
-</div>
-<div class="form-group">
-<label for="my-form-email">Your Work Email</label>
-<input id="my-form-email" name="email" placeholder="email@company.com" required="" type="email"/>
-</div>
-<div class="form-group">
-<label for="my-form-market">Selected Market</label>
-<select id="my-form-market" name="market">
-<option selected="" value="Malaysia (shopee.com.my)">Malaysia (shopee.com.my) — Dedicated API ($5/1k)</option>
-</select>
-</div>
-<div class="form-group">
-<label for="my-form-msg">Data Requirements</label>
-<textarea id="my-form-msg" name="message" placeholder="Describe product categories, get_pc JSON needs, request frequency, or data volume..." required="" rows="3"></textarea>
-</div>
-<button class="btn btn-primary btn-block btn-glow" type="submit">
-<i class="fa-solid fa-paper-plane"></i> Request Malaysia API Credentials
+    <section class="section" id="code-samples">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">DEVELOPER INTEGRATION</div>
+          <h2 class="section-title">Integrate Shopee Malaysia API in Minutes</h2>
+          <p class="section-subtitle">Query <code>shopee.com.my</code> by <code>item_id</code> and <code>shop_id</code> with automatic <code>÷ 100,000</code> price normalization.</p>
+        </div>
+        <div class="code-block-card glass-card">
+          <h3 class="mb-3"><i class="fa-solid fa-terminal text-accent"></i> cURL Request Example (MY)</h3>
+          <pre>curl -X GET &quot;https://api.nodusdatahq.com/v1/shopee/product?market=my&amp;item_id=77291049281&amp;shop_id=31094822&quot; \
+  -H &quot;Authorization: Bearer YOUR_NODUSDATA_API_KEY&quot; \
+  -H &quot;Accept: application/json&quot;</pre>
+          <h3 class="mt-4 mb-3"><i class="fa-brands fa-python text-accent"></i> Python Example with Price Normalization</h3>
+          <pre>import requests
+
+resp = requests.get(
+    &quot;https://api.nodusdatahq.com/v1/shopee/product&quot;,
+    headers={&quot;Authorization&quot;: &quot;Bearer YOUR_NODUSDATA_API_KEY&quot;},
+    params={&quot;market&quot;: &quot;my&quot;, &quot;domain&quot;: &quot;shopee.com.my&quot;, &quot;item_id&quot;: &quot;77291049281&quot;, &quot;shop_id&quot;: &quot;31094822&quot;}
+).json()
+
+item = resp[&quot;data&quot;][&quot;item&quot;]
+price_scaled = resp[&quot;data&quot;][&quot;product_price&quot;][&quot;price&quot;][&quot;single_value&quot;] / 100_000
+print(&quot;Title:&quot;, item[&quot;title&quot;])
+print(&quot;Price (MYR (RM)):&quot;, price_scaled)</pre>
+          <h3 class="mt-4 mb-3"><i class="fa-solid fa-code text-accent"></i> Sample Malaysia Response Snippet</h3>
+          <pre>{
+  &quot;error&quot;: null,
+  &quot;data&quot;: {
+    &quot;item&quot;: {
+      &quot;item_id&quot;: 77291049281,
+      &quot;shop_id&quot;: 31094822,
+      &quot;title&quot;: &quot;Samsung Galaxy S24 Ultra 512GB Titanium Black [Official MY]&quot;,
+      &quot;currency&quot;: &quot;MYR&quot;,
+      &quot;shop_location&quot;: &quot;Kuala Lumpur&quot;,
+      &quot;cb_option&quot;: 0
+    },
+    &quot;product_price&quot;: {
+      &quot;price&quot;: {
+        &quot;single_value&quot;: 529900000
+      },
+      &quot;normalized_display&quot;: &quot;RM 5,299.00&quot;
+    }
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="data-fields">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">SCHEMA DEFINITION</div>
+          <h2 class="section-title">Extracted Data Fields for Shopee Malaysia</h2>
+          <p class="section-subtitle">Complete breakdown of native <code>get_pc</code> attributes returned for <code>shopee.com.my</code>. See our <a class="text-accent" href="docs/shopee-get-pc-json-schema.html">full schema reference</a> for nested objects.</p>
+        </div>
+        <div class="glass-card data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr><th>Field Name</th><th>Data Type</th><th>Description (shopee.com.my)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>item_id</code></td><td>Integer</td><td>Unique Shopee Malaysia product ID (e.g. <code>77291049281</code>)</td></tr>
+              <tr><td><code>shop_id</code></td><td>Integer</td><td>Unique seller merchant ID on <code>shopee.com.my</code></td></tr>
+              <tr><td><code>title</code></td><td>String (UTF-8)</td><td>Full listing title in local language</td></tr>
+              <tr><td><code>product_price.price.single_value</code></td><td>Integer (÷ 100k)</td><td>Current selling price in MYR (RM) (e.g. <code>529900000</code> = RM 5,299.00)</td></tr>
+              <tr><td><code>price_before_discount</code></td><td>Integer (÷ 100k)</td><td>Original list price prior to campaign discount</td></tr>
+              <tr><td><code>models[].normal_stock</code></td><td>Integer</td><td>Live variant-level inventory count</td></tr>
+              <tr><td><code>product_shipping</code></td><td>Object</td><td>Regional Malaysia carrier channels, fees &amp; dispatch SLAs</td></tr>
+              <tr><td><code>shop_location</code></td><td>String</td><td>Merchant origin city (e.g. Kuala Lumpur)</td></tr>
+              <tr><td><code>rating_star / historical_sold</code></td><td>Float / Int</td><td>Average star rating and historical demand signal</td></tr>
+              <tr><td><code>shop_vouchers[]</code></td><td>Array[Object]</td><td>Active seller discount codes and minimum spend thresholds</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="section-title">Shopee Malaysia API FAQs</h2>
+          <p class="section-subtitle">Technical, regional, and billing answers for <code>shopee.com.my</code>.</p>
+        </div>
+        <div class="faq-stack">
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>How does the Shopee Malaysia API bypass anti-bot security?</span></h3>
+          <p>NodusData operates localized residential proxy routing for shopee.com.my combined with automated session signature resolution to maintain a 99.5% availability SLA without CAPTCHAs.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>What product data fields are extracted from shopee.com.my?</span></h3>
+          <p>The API returns the complete native get_pc JSON payload including item_id, shop_id, title, pricing in MYR (RM), models[] variations, tier_variations[], product_shipping channels, product_review metrics, and shop_vouchers[].</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Why do shipping fees differ between West and East Malaysia in Shopee MY data?</span></h3>
+          <p>Shopee Malaysia calculates separate shipping channels for Peninsular vs. Sabah/Sarawak addresses; our product_shipping payload exposes all active carrier channels and fee tiers.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>How is the Shopee Malaysia API priced?</span></h3>
+          <p>Fixed rate of $5.00 USD per 1,000 successful HTTP 200 requests for your dedicated market endpoint. Blocked or failed retries cost $0.</p>
+        </div>
+        </div>
+        <div class="related-links-grid mt-4">
+          <a class="related-link-pill" href="shopee-singapore-api.html">Shopee Singapore API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="shopee-thailand-api.html">Shopee Thailand API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="shopee-price-intelligence-repricing-api.html">Dynamic Repricing API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="docs/shopee-get-pc-json-schema.html">get_pc Schema Docs <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-container">
+        <div class="contact-card glass-card">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="section-tag">MY DEDICATED API ACCESS</div>
+              <h2 class="contact-title">Request Shopee Malaysia API Key</h2>
+              <p class="contact-text">Dedicated single-market REST API for <strong>Shopee Malaysia (shopee.com.my)</strong>. Fixed rate of <strong>$5 per 1,000 successful requests</strong> ($0 charge for failed requests).</p>
+              <div class="contact-email-wrapper">
+                <span class="email-label">Official Email</span>
+                <div class="email-display-box">
+                  <i class="fa-regular fa-envelope"></i>
+                  <!--email_off--><span class="email-text">contact@nodusdatahq.com</span><!--/email_off-->
+                </div>
+              </div>
+              <div class="contact-sla-badge"><i class="fa-regular fa-clock"></i> Guaranteed response under 1 hour</div>
+            </div>
+            <div class="contact-action-col">
+              <h3 class="mb-3">Configure Malaysia Credentials</h3>
+              <form class="modal-form" id="my-form">
+                <div class="form-group">
+                  <label for="my-form-name">Your Name</label>
+                  <input id="my-form-name" name="name" placeholder="Name or Company" required="" type="text"/>
+                </div>
+                <div class="form-group">
+                  <label for="my-form-email">Your Work Email</label>
+                  <input id="my-form-email" name="email" placeholder="email@company.com" required="" type="email"/>
+                </div>
+                <div class="form-group">
+                  <label for="my-form-market">Selected Market</label>
+                  <select id="my-form-market" name="market">
+                    <option selected="" value="Malaysia (shopee.com.my)">Malaysia (shopee.com.my) — Dedicated API ($5/1k)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="my-form-msg">Data Requirements</label>
+                  <textarea id="my-form-msg" name="message" placeholder="Describe product categories, get_pc JSON needs, request frequency, or data volume..." required="" rows="3"></textarea>
+                </div>
+                <button class="btn btn-primary btn-block btn-glow" type="submit">
+                  <i class="fa-solid fa-paper-plane"></i> Request Malaysia API Credentials
                 </button>
-</form>
-</div>
-</div>
-</div>
-</div>
-</section>
-</main>
-<footer class="site-footer">
-<div class="footer-container">
-<div class="footer-top">
-<div class="footer-brand">
-<a class="logo" href="index.html">
-<div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
-<span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
-</a>
-<p class="footer-tagline">Enterprise-grade live product intelligence across global e-commerce marketplaces with complete PDP get_pc raw JSON coverage.</p>
-</div>
-<div class="footer-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; width: 100%;">
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Enterprise Solutions</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="shopee-enterprise-brand-protection.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Brand Protection &amp; Counterfeits</a></li>
-<li><a href="shopee-map-compliance-monitoring.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">MAP Compliance Monitoring</a></li>
-<li><a href="shopee-price-intelligence-repricing-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Price Intelligence &amp; Repricing API</a></li>
-<li><a href="shopee-data-for-scraping-vendors-daas.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">White-Label Scraping DaaS</a></li>
-<li><a href="shopee-market-intelligence-hedge-funds.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Alternative Data for Hedge Funds</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Regional Shopee APIs</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;">
-<li><a href="shopee-brazil-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Brazil</a></li>
-<li><a href="shopee-mexico-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Mexico</a></li>
-<li><a href="shopee-argentina-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Argentina</a></li>
-<li><a href="shopee-singapore-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Singapore</a></li>
-<li><a href="shopee-malaysia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Malaysia</a></li>
-<li><a href="shopee-thailand-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Thailand</a></li>
-<li><a href="shopee-philippines-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Philippines</a></li>
-<li><a href="shopee-vietnam-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Vietnam</a></li>
-<li><a href="shopee-indonesia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Indonesia</a></li>
-<li><a href="shopee-cambodia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Cambodia</a></li>
-<li><a href="shopee-laos-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Laos</a></li>
-<li><a href="shopee-taiwan-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Taiwan</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Multi-Marketplace APIs</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="amazon-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Amazon Scraper API</a></li>
-<li><a href="walmart-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Walmart Scraper API</a></li>
-<li><a href="ebay-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">eBay Scraper API</a></li>
-<li><a href="tiktok-shop-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">TikTok Shop API</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Company &amp; Legal</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Home / Data Platform</a></li>
-<li><a href="index.html#contact" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Contact Enterprise Sales</a></li>
-<li><a class="modal-trigger" data-modal="privacy" href="#privacy-modal" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Privacy Policy</a></li>
-<li><a class="modal-trigger" data-modal="terms" href="#terms-modal" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Terms of Service &amp; SLA</a></li>
-</ul>
-</div>
-</div>
-</div>
-<div class="footer-bottom" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-<p class="copyright" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">© 2026 NodusData Enterprise. All rights reserved.</p>
-</div>
-<div class="footer-disclaimer text-center" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted);">
-<p><i class="fa-solid fa-shield-halved text-accent"></i> <strong>Independent Data Provider Disclaimer:</strong> NodusData is an independent third-party market intelligence and web data extraction provider. All third-party platform names, trademarks, and logos belong to their respective owners and are referenced strictly for identification and formatting capabilities.</p>
-</div>
-</div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="index.html">
+          <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+          <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+        </a>
+        <p class="footer-tagline">Enterprise-grade live product intelligence across global e-commerce marketplaces with complete PDP get_pc raw JSON coverage.</p>
+      </div>
+      <div class="footer-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; width: 100%;">
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Enterprise Solutions</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="shopee-enterprise-brand-protection.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Brand Protection &amp; Counterfeits</a></li>
+            <li><a href="shopee-map-compliance-monitoring.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">MAP Compliance Monitoring</a></li>
+            <li><a href="shopee-price-intelligence-repricing-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Price Intelligence &amp; Repricing API</a></li>
+            <li><a href="shopee-data-for-scraping-vendors-daas.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">White-Label Scraping DaaS</a></li>
+            <li><a href="shopee-market-intelligence-hedge-funds.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Alternative Data for Hedge Funds</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Regional Shopee APIs</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;">
+            <li><a href="shopee-brazil-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Brazil</a></li>
+            <li><a href="shopee-mexico-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Mexico</a></li>
+            <li><a href="shopee-argentina-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Argentina</a></li>
+            <li><a href="shopee-singapore-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Singapore</a></li>
+            <li><a href="shopee-malaysia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Malaysia</a></li>
+            <li><a href="shopee-thailand-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Thailand</a></li>
+            <li><a href="shopee-philippines-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Philippines</a></li>
+            <li><a href="shopee-vietnam-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Vietnam</a></li>
+            <li><a href="shopee-indonesia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Indonesia</a></li>
+            <li><a href="shopee-cambodia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Cambodia</a></li>
+            <li><a href="shopee-laos-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Laos</a></li>
+            <li><a href="shopee-taiwan-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Taiwan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Multi-Marketplace APIs</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="amazon-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Amazon Scraper API</a></li>
+            <li><a href="walmart-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Walmart Scraper API</a></li>
+            <li><a href="ebay-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">eBay Scraper API</a></li>
+            <li><a href="tiktok-shop-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">TikTok Shop API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Company, Docs &amp; Legal</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="docs/index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Developer Documentation</a></li>
+            <li><a href="docs/shopee-get-pc-json-schema.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">get_pc JSON Schema Guide</a></li>
+            <li><a href="docs/nodusdata-vs-bright-data-apify-oxylabs.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Scraping API Comparison</a></li>
+            <li><a href="about.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">About NodusData</a></li>
+            <li><a href="privacy.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Privacy Policy</a></li>
+            <li><a href="terms.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Terms of Service &amp; SLA</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <p class="copyright" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">© 2026 NodusData Enterprise. All rights reserved.</p>
+    </div>
+    <div class="footer-disclaimer text-center" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted);">
+      <p><i class="fa-solid fa-shield-halved text-accent"></i> <strong>Independent Data Provider Disclaimer:</strong> NodusData is an independent third-party market intelligence and web data extraction provider. All third-party platform names, trademarks, and logos belong to their respective owners and are referenced strictly for identification and formatting capabilities.</p>
+    </div>
+  </div>
 </footer>
-<div class="toast" id="toast">
-<i class="fa-solid fa-circle-check text-accent"></i>
-<span id="toast-message">Inquiry sent to contact@nodusdatahq.com!</span>
-</div>
-<script src="script.js"></script>
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Inquiry sent to contact@nodusdatahq.com!</span>
+  </div>
+  <script defer="" src="script.js"></script>
 </body>
 </html>

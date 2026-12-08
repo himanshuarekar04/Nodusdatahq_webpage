@@ -1,307 +1,532 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Shopee Price Intelligence &amp; Repricing API | NodusData</title>
-<meta content="Power your automated Shopee repricing engine with real-time competitor price tracking, stock alerts, and lightning-fast web scraper REST API." name="description"/>
-<meta content="Shopee price intelligence API, Shopee dynamic repricing REST API, Shopee real-time stock variation scraper, Shopee product price monitoring feed, Shopee seller price tracking API, Shopee tier variations payload, NodusData" name="keywords"/>
-<meta content="index, follow, noarchive" name="robots"/>
-<!-- Canonical URL -->
-<link href="https://nodusdatahq.com/shopee-price-intelligence-repricing-api.html" rel="canonical"/>
-<!-- OpenGraph Meta Tags -->
-<meta content="Shopee Price Intelligence &amp; Repricing API | NodusData" property="og:title"/>
-<meta content="Power your automated Shopee repricing engine with real-time competitor price tracking, stock alerts, and lightning-fast web scraper REST API." property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="https://nodusdatahq.com/shopee-price-intelligence-repricing-api.html" property="og:url"/>
-<!-- Favicons & Google Search Brand Icons -->
-<link href="favicon.png" rel="icon" sizes="512x512" type="image/png"/>
-<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="favicon.png" rel="shortcut icon"/>
-<link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
-<!-- JSON-LD Structured Data Suite -->
-<script type="application/ld+json">
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Shopee Price Intelligence &amp; Repricing API | NodusData</title>
+  <meta content="Power your automated Shopee repricing engine with live SKU variation pricing, stock alerts, flash sale tracking, and raw get_pc JSON at $5 per 1,000 successful calls." name="description"/>
+  <meta content="index, follow" name="robots"/>
+  <meta content="strict-origin-when-cross-origin" name="referrer"/>
+  <link href="https://nodusdatahq.com/shopee-price-intelligence-repricing-api.html" rel="canonical"/>
+  <meta content="Shopee Price Intelligence &amp; Repricing API | NodusData" property="og:title"/>
+  <meta content="Power your automated Shopee repricing engine with live SKU variation pricing, stock alerts, flash sale tracking, and raw get_pc JSON at $5 per 1,000 successful calls." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://nodusdatahq.com/shopee-price-intelligence-repricing-api.html" property="og:url"/>
+  <meta content="NodusData" property="og:site_name"/>
+  <meta content="https://nodusdatahq.com/og-image.png" property="og:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Shopee Price Intelligence &amp; Repricing API | NodusData" name="twitter:title"/>
+  <meta content="Power your automated Shopee repricing engine with live SKU variation pricing, stock alerts, flash sale tracking, and raw get_pc JSON at $5 per 1,000 successful calls." name="twitter:description"/>
+  <meta content="https://nodusdatahq.com/og-image.png" name="twitter:image"/>
+  <link href="favicon.png" rel="icon" sizes="512x512" type="image/png"/>
+  <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="favicon.ico" rel="alternate icon"/>
+  <link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+  <script type="application/ld+json">
   [
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Shopee Price Intelligence & Dynamic Repricing API Service",
-      "provider": {
-        "@type": "Organization",
-        "name": "NodusData Enterprise"
-      },
-      "serviceType": "E-Commerce Price Monitoring & Repricing Engine REST API",
-      "areaServed": ["Brazil", "Mexico", "Argentina", "Singapore", "Malaysia", "Thailand", "Philippines", "Vietnam", "Indonesia", "Cambodia", "Laos", "Taiwan"],
-      "description": "High-frequency REST API endpoints delivering live Shopee SKU price variations, tier discounts, and stock levels."
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Shopee Price Intelligence & Dynamic Repricing API Service",
+    "provider": {
+      "@type": "Organization",
+      "name": "NodusData Enterprise",
+      "url": "https://nodusdatahq.com/"
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "NodusData Price Engine API",
-      "applicationCategory": "BusinessApplication",
-      "offers": {
-        "@type": "Offer",
+    "serviceType": "E-Commerce Price Monitoring & Repricing Engine REST API",
+    "areaServed": [
+      "Brazil",
+      "Mexico",
+      "Argentina",
+      "Singapore",
+      "Malaysia",
+      "Thailand",
+      "Philippines",
+      "Vietnam",
+      "Indonesia",
+      "Cambodia",
+      "Laos",
+      "Taiwan"
+    ],
+    "description": "Power your automated Shopee repricing engine with live SKU variation pricing, stock alerts, flash sale tracking, and raw get_pc JSON at $5 per 1,000 successful calls."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NodusData Price Engine API",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
         "price": "5.00",
         "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "5.00",
-          "priceCurrency": "USD",
-          "unitText": "1,000 successful requests"
-        }
+        "unitText": "1,000 successful requests"
       }
     }
-  ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why are raw Shopee prices large integers like 529900000?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Shopee scales all monetary values in get_pc JSON by 100,000. Dividing 529900000 by 100,000 yields MYR 5,299.00 accurately without floating-point errors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can my repricing engine detect when a competitor goes out of stock?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Inspect models[].normal_stock and item.item_status to automatically trigger margin-recovery repricing rules on stockouts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you handle Shopee anti-bot rate limits at high concurrency?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our residential proxy rotation and dynamic signature resolvers scale horizontally while billing only for clean HTTP 200 responses."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a monthly minimum spend?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No monthly retainers\u2014usage is billed transparently at $5 per 1,000 successful requests per selected market."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://nodusdatahq.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Enterprise Solutions",
+        "item": "https://nodusdatahq.com/index.html#solutions"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Price Intelligence & Repricing API",
+        "item": "https://nodusdatahq.com/shopee-price-intelligence-repricing-api.html"
+      }
+    ]
+  }
+]
   </script>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<link href="style.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="bg-radial-glow"></div>
-<header class="site-header" id="header">
-<div class="top-announcement-bar">
-<div class="announcement-container">
-<span class="announcement-badge"><i class="fa-solid fa-bolt"></i> DYNAMIC REPRICING API</span>
-<span class="announcement-text"><strong>High-Frequency Shopee Price &amp; Variation REST API</strong> at $5 / 1k requests!</span>
-<a class="announcement-link" href="#contact">Get API Credentials <i class="fa-solid fa-arrow-right"></i></a>
-</div>
-</div>
-<div class="header-container">
-<a class="logo" href="index.html">
-<div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
-<span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
-</a>
-<nav class="main-nav" id="main-nav">
-<a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
-<a class="nav-link" href="#features">Price Data Fields</a>
-<a class="nav-link" href="#schema">JSON Payload</a>
-<a class="nav-link" href="#pricing">Pricing &amp; SLA</a>
-<a class="nav-link" href="#contact">Contact</a>
-</nav>
-<div class="header-actions">
-<button aria-label="Toggle navigation menu" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
-<a class="btn btn-primary btn-nav-contact" href="#contact">Get Repricing API</a>
-</div>
-</div>
-</header>
-<main>
-<!-- HERO SECTION -->
-<section class="hero-section" id="hero">
-<div class="hero-container">
-<div class="hero-left">
-<div class="hero-badge-pill">
-<i class="fa-solid fa-chart-line badge-shield-icon"></i>
-<span class="badge-text-main">Dynamic Repricing &amp; Competitor Intelligence</span>
-<span class="badge-dot-sep">•</span>
-<span class="badge-text-sub">REST API Engine</span>
-</div>
-<h1 class="hero-title">
-            Power your e-commerce repricing engine with zero-latency Shopee price feeds.
-          </h1>
-<p class="hero-subheadline">
-            Building custom Shopee price scrapers in-house is expensive, unstable, and constantly blocked. NodusData provides high-speed, enterprise-grade <strong>Shopee Price Intelligence REST APIs</strong> that deliver live SKU variations, tier pricing arrays, stock levels, and promotional discounts across all 12 global Shopee markets.
-          </p>
-<div class="hero-cta-group">
-<a class="btn btn-lg btn-primary btn-glow" href="#contact" id="btn-open-modal-hero">
-<i class="fa-solid fa-plug font-icon"></i>
-<span>Get Repricing API Access</span>
-</a>
-<a class="btn btn-lg btn-secondary" href="#schema">
-<i class="fa-solid fa-code"></i>
-<span>View Response Schema</span>
-</a>
-</div>
-</div>
-<div class="hero-right text-center">
-<div class="glass-card p-4">
-<div class="metric-icon-wrapper mb-3" style="margin:0 auto 1rem;">
-<i class="fa-solid fa-bolt text-accent" style="font-size:2rem;"></i>
-</div>
-<h3>99.5% Uptime SLA</h3>
-<p class="text-secondary">Low-latency REST endpoints engineered for high-frequency dynamic repricing software platforms and commercial price monitoring tools.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- DATA FIELDS SECTION -->
-<section class="section" id="features">
-<div class="section-container">
-<div class="section-header text-center">
-<div class="section-tag">FIELD-LEVEL PRICE ATTRIBUTES</div>
-<h2 class="section-title">Complete Price &amp; Variation Attributes</h2>
-<p class="section-subtitle">Never miss a competitor price change or flash deal on Shopee.</p>
-</div>
-<div class="why-us-grid">
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-layer-group"></i></div>
-<h3>Tier Variations Array (`models`)</h3>
-<p>Extract exact variant option pricing (`model_id`, `name`, `price`, `price_before_discount`, `stock`, `sold`) for complex products with color/size choices.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-percent"></i></div>
-<h3>Flash Sale &amp; Promotion Badges</h3>
-<p>Detect active flash sale event prices, strike-through original list prices, discount percentages, and campaign end timestamps.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
-<h3>Stock &amp; Inventory Availability</h3>
-<p>Real-time stock counts (`normal_stock`, `raw_discount`) to trigger repricing algorithms when competitor inventory drops low.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-truck-fast"></i></div>
-<h3>Shipping Fee &amp; Location Adjustments</h3>
-<p>Extract regional shipping fee tiers, seller origin location, and fulfillment SLA options to calculate landed product cost accurately.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- CONTACT SECTION -->
-<section class="section contact-section" id="contact">
-<div class="section-container">
-<div class="contact-card glass-card">
-<div class="contact-grid">
-<div class="contact-info">
-<div class="section-tag">REPRICING API DESK</div>
-<h2 class="contact-title">Integrate Shopee Price Intelligence</h2>
-<p class="contact-text">
-                Connect your pricing software to our REST API endpoints. Start querying real-time Shopee price variation data at $5 per 1,000 successful requests.
-              </p>
-<div class="contact-email-wrapper">
-<span class="email-label">Official Email</span>
-<div class="email-display-box">
-<i class="fa-regular fa-envelope"></i>
-<!--email_off--><span class="email-text">contact@nodusdatahq.com</span><!--/email_off-->
-</div>
-</div>
-</div>
-<div class="contact-action-col text-center">
-<h3>Get API Key &amp; Technical Docs</h3>
-<p class="mb-4">Request instant REST API key provisioning for your development team.</p>
-<button class="btn btn-lg btn-primary btn-glow btn-block" id="btn-open-modal">
-<i class="fa-solid fa-key"></i>
-<span>Request Repricing API Key</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-</main>
-<!-- MODAL WINDOW -->
-<div class="modal-backdrop" id="contact-modal">
-<div class="modal-card glass-card">
-<button aria-label="Close modal" class="modal-close" id="modal-close">×</button>
-<div class="modal-header">
-<h3 class="modal-title">Repricing API Access Request</h3>
-<p class="modal-subtitle">Get dedicated REST API credentials for Shopee price intelligence.</p>
-</div>
-<form class="modal-form" id="pricing-api-form">
-<div class="form-group">
-<label class="form-label" for="modal-name">Full Name / Software Company</label>
-<input class="form-input" id="modal-name" name="name" placeholder="e.g. PriceEngine SaaS" required="" type="text"/>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-email">Developer Email</label>
-<input class="form-input" id="modal-email" name="email" placeholder="dev@company.com" required="" type="email"/>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-market">Target Shopee Region</label>
-<select class="form-select" id="modal-market" name="market" required="">
-<option disabled="" selected="" value="">Select Primary Region</option>
-<option value="All 12 Global Markets">All 12 Global Shopee Markets</option>
-<option value="Southeast Asia Region">Southeast Asia Region (SG, MY, TH, PH, VN, ID, KH, LA)</option>
-<option value="Latin America Region">Latin America Region (BR, MX, AR)</option>
-<option value="East Asia Region">East Asia Region (Taiwan)</option>
-</select>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-message">Estimated Request Volume</label>
-<textarea class="form-textarea" id="modal-message" name="message" placeholder="Specify your expected daily API request volume..." required="" rows="3"></textarea>
-</div>
-<button class="btn btn-primary btn-block" type="submit">
-<i class="fa-solid fa-paper-plane"></i>
-<span>Submit API Key Request</span>
-</button>
-</form>
-</div>
-</div>
-<div class="toast" id="toast">
-<i class="fa-solid fa-circle-check text-accent"></i>
-<span id="toast-message">Inquiry sent successfully!</span>
-</div>
-<footer class="site-footer">
-<div class="footer-container">
-<div class="footer-top">
-<div class="footer-brand">
-<a class="logo" href="index.html">
-<div class="logo-icon">
-<i class="fa-solid fa-circle-nodes"></i>
-</div>
-<span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
-</a>
-<p class="footer-tagline">Enterprise-grade live product intelligence across global e-commerce marketplaces with complete PDP get_pc raw JSON coverage.</p>
-</div>
-<div class="footer-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; width: 100%;">
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Enterprise Solutions</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="shopee-enterprise-brand-protection.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Brand Protection &amp; Counterfeits</a></li>
-<li><a href="shopee-map-compliance-monitoring.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">MAP Compliance Monitoring</a></li>
-<li><a href="shopee-price-intelligence-repricing-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Price Intelligence &amp; Repricing API</a></li>
-<li><a href="shopee-data-for-scraping-vendors-daas.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">White-Label Scraping DaaS</a></li>
-<li><a href="shopee-market-intelligence-hedge-funds.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Alternative Data for Hedge Funds</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Regional Shopee APIs</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;">
-<li><a href="shopee-brazil-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Brazil</a></li>
-<li><a href="shopee-mexico-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Mexico</a></li>
-<li><a href="shopee-argentina-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Argentina</a></li>
-<li><a href="shopee-singapore-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Singapore</a></li>
-<li><a href="shopee-malaysia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Malaysia</a></li>
-<li><a href="shopee-thailand-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Thailand</a></li>
-<li><a href="shopee-philippines-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Philippines</a></li>
-<li><a href="shopee-vietnam-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Vietnam</a></li>
-<li><a href="shopee-indonesia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Indonesia</a></li>
-<li><a href="shopee-cambodia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Cambodia</a></li>
-<li><a href="shopee-laos-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Laos</a></li>
-<li><a href="shopee-taiwan-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Taiwan</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Multi-Marketplace APIs</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="amazon-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Amazon Scraper API</a></li>
-<li><a href="walmart-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Walmart Scraper API</a></li>
-<li><a href="ebay-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">eBay Scraper API</a></li>
-<li><a href="tiktok-shop-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">TikTok Shop API</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Company &amp; Legal</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Home / Data Platform</a></li>
-<li><a href="index.html#contact" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Contact Enterprise Sales</a></li>
-<li><a class="modal-trigger" data-modal="privacy" href="#privacy-modal" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Privacy Policy</a></li>
-<li><a class="modal-trigger" data-modal="terms" href="#terms-modal" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Terms of Service &amp; SLA</a></li>
-</ul>
-</div>
-</div>
-</div>
-<div class="footer-bottom" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-<p class="copyright" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">© 2026 NodusData Enterprise. All rights reserved.</p>
-</div>
-<div class="footer-disclaimer text-center" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted);">
-<p><i class="fa-solid fa-shield-halved text-accent"></i> <strong>Independent Data Provider Disclaimer:</strong> NodusData is an independent third-party market intelligence and web data extraction provider. All third-party platform names, trademarks, and logos belong to their respective owners and are referenced strictly for identification and formatting capabilities.</p>
-</div>
-</div>
+  <div class="bg-grid"></div>
+  <div class="bg-radial-glow"></div>
+  <header class="site-header" id="header">
+    <div class="top-announcement-bar">
+      <div class="announcement-container">
+        <span class="announcement-badge"><i class="fa-solid fa-bolt"></i> DYNAMIC REPRICING API</span>
+        <span class="announcement-text"><strong>High-Frequency Shopee Price &amp; Variation REST API</strong> at $5 / 1k successful requests</span>
+        <a class="announcement-link" href="#contact">Get API Access <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="header-container">
+      <a class="logo" href="index.html">
+        <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+        <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#coverage">Coverage</a>
+        <a class="nav-link" href="#schema">JSON Schema</a>
+        <a class="nav-link" href="#pricing">Pricing &amp; SLA</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button aria-label="Toggle navigation menu" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        <a class="btn btn-primary btn-nav-contact" href="#contact">Get Repricing API</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section" id="hero">
+      <div class="hero-container">
+        <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep">/</span>
+          <a href="index.html#solutions">Enterprise Solutions</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Price Intelligence & Repricing API</span>
+        </nav>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-badge-pill">
+              <i class="fa-solid fa-bolt badge-shield-icon"></i>
+              <span class="badge-text-main">Dynamic Repricing & Competitor Intelligence</span>
+              <span class="badge-dot-sep">•</span>
+              <span class="badge-text-sub">REST API Engine</span>
+            </div>
+            <h1 class="hero-title">Power Your E-Commerce Repricing Engine with Zero-Latency Shopee Price Feeds</h1>
+            <p class="hero-subheadline">Building custom Shopee price scrapers in-house is expensive, unstable, and constantly blocked. NodusData provides high-speed, enterprise-grade <strong>Shopee Price Intelligence REST APIs</strong> delivering live SKU variations, tier pricing arrays, stock levels, and flash discounts across all 12 global Shopee markets.</p>
+            <div class="hero-cta-group">
+              <a class="btn btn-lg btn-primary btn-glow" href="#contact" id="btn-open-modal-hero">
+                <i class="fa-solid fa-key"></i>
+                <span>Get Repricing API Access</span>
+              </a>
+              <a class="btn btn-lg btn-secondary" href="#schema">
+                <i class="fa-solid fa-code"></i>
+                <span>View JSON Payload</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-right text-center">
+            <div class="glass-card p-4">
+              <div class="metric-icon-wrapper mb-3" style="margin:0 auto 1rem;">
+                <i class="fa-solid fa-bolt text-accent" style="font-size:2.4rem;"></i>
+              </div>
+              <h2 style="font-size: 1.45rem;">99.5% Uptime SLA</h2>
+              <p class="text-secondary mt-3">Low-latency REST endpoints engineered for high-frequency dynamic repricing software and commercial price monitoring tools.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">FIELD-LEVEL PRICE ATTRIBUTES</div>
+          <h2 class="section-title">Complete Price &amp; Variation Attributes</h2>
+          <p class="section-subtitle">Never miss a competitor price drop, flash deal, or competitor stockout on Shopee.</p>
+        </div>
+        <div class="why-us-grid">
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <h3>Tier Variations Array (<code>models</code>)</h3>
+          <p>Extract exact variant option pricing (<code>model_id</code>, <code>name</code>, <code>price</code>, <code>price_before_discount</code>, <code>normal_stock</code>, <code>sold</code>) for color/size SKUs.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-percent"></i></div>
+          <h3>Flash Sale &amp; Promotion Badges</h3>
+          <p>Detect active <code>flash_sale</code> event prices, strike-through list prices, discount percentages, and promotional stock allocations.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+          <h3>Stockout Repricing Triggers</h3>
+          <p>Track live <code>normal_stock</code> and <code>price_stocks[]</code> inventory so your repricer raises margins automatically when rivals sell out.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3>Shipping Fee &amp; Landed Cost</h3>
+          <p>Extract <code>product_shipping</code> channel fees, free-shipping eligibility, and seller origin location to compute true landed competitor price.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="coverage">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">MARKET COVERAGE &amp; ROUTING</div>
+          <h2 class="section-title">Supported Repricing Markets &amp; Latency Targets</h2>
+          <p class="section-subtitle">Dedicated regional REST endpoints ensure accurate localized prices and shipping rates.</p>
+        </div>
+        <div class="glass-card data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr><th>Region / Channel</th><th>Currency</th><th>Routing / Localization</th><th>Extracted Signals</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>Shopee LATAM (BR, MX, AR)</strong></td><td>BRL, MXN, ARS</td><td>250ms–450ms avg</td><td>Includes installment &amp; CEP shipping</td></tr>
+            <tr><td><strong>Shopee SEA (SG, MY, TH, PH, VN, ID, KH, LA)</strong></td><td>Local Currencies</td><td>200ms–400ms avg</td><td>Includes flash deals &amp; vouchers</td></tr>
+            <tr><td><strong>Shopee Taiwan (TW)</strong></td><td>TWD (NT$)</td><td>250ms–400ms avg</td><td>Includes CVS pickup &amp; mall promos</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schema">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">API PAYLOAD &amp; SCHEMA</div>
+          <h2 class="section-title">Sample Request &amp; JSON Response Schema</h2>
+          <p class="section-subtitle">Clean, predictable JSON returned via REST API or delivered in bulk to S3, GCS, or Snowflake.</p>
+        </div>
+        <div class="code-block-card glass-card">
+          <h3 class="mb-3"><i class="fa-solid fa-terminal text-accent"></i> cURL Request Example</h3>
+          <pre>curl -X GET &quot;https://api.nodusdatahq.com/v1/shopee/product?market=my&amp;item_id=77291049281&amp;shop_id=31094822&quot; \
+  -H &quot;Authorization: Bearer YOUR_NODUSDATA_API_KEY&quot; \
+  -H &quot;Accept: application/json&quot;</pre>
+          <h3 class="mt-4 mb-3"><i class="fa-solid fa-brackets-curly text-accent"></i> Sample JSON Response</h3>
+          <pre>{
+  &quot;data&quot;: {
+    &quot;item&quot;: {
+      &quot;item_id&quot;: 77291049281,
+      &quot;currency&quot;: &quot;MYR&quot;,
+      &quot;models&quot;: [
+        {
+          &quot;model_id&quot;: 446209144611,
+          &quot;name&quot;: &quot;Black 512GB&quot;,
+          &quot;price&quot;: 529900000,
+          &quot;price_before_discount&quot;: 599900000,
+          &quot;normal_stock&quot;: 19
+        }
+      ]
+    },
+    &quot;product_price&quot;: {
+      &quot;discount&quot;: 12,
+      &quot;price&quot;: { &quot;single_value&quot;: 529900000 }
+    },
+    &quot;flash_sale&quot;: null
+  }
+}</pre>
+        </div>
+        <div class="glass-card data-table-wrapper mt-4">
+          <h3 class="mb-3">Key Extracted Fields</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>product_price.price.single_value</code></td><td>Integer</td><td>Headline selling price (divide by 100,000 for local currency)</td></tr>
+            <tr><td><code>models[].model_id</code></td><td>Integer</td><td>Unique SKU variant ID for exact competitor SKU matching</td></tr>
+            <tr><td><code>models[].normal_stock</code></td><td>Integer</td><td>Live stock remaining for that specific variant</td></tr>
+            <tr><td><code>flash_sale</code></td><td>Object|Null</td><td>Active flash-sale schedule, promo stock, and flash price</td></tr>
+            <tr><td><code>product_shipping.free_shipping</code></td><td>Boolean</td><td>Indicates free-shipping eligibility affecting landed cost</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">TRANSPARENT PRICING &amp; SLA</div>
+          <h2 class="section-title">Success-Only Billing &amp; Guaranteed Uptime</h2>
+          <p class="section-subtitle">Fixed $5.00 per 1,000 successful HTTP 200 responses per market—zero volume markups and $0 for blocked attempts.</p>
+        </div>
+        <div class="why-us-grid">
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-tag"></i></div>
+            <h3>$5 / 1,000 Requests</h3>
+            <p>Pay strictly for HTTP 200 validated JSON responses. Blocked retries and anti-bot challenges cost $0.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-server"></i></div>
+            <h3>99.5% Availability SLA</h3>
+            <p>Continuous automated monitoring across regional proxy pools with automatic failover.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+            <h3>&lt; 1 Hour Support</h3>
+            <p>Direct engineering response for API onboarding, custom field parsing, and S3 bucket configuration.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>&lt; 4 Hour Critical SLA</h3>
+            <p>Rapid remediation commitment whenever upstream marketplaces adjust anti-bot signatures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="section-title">Technical &amp; Billing FAQs</h2>
+        </div>
+        <div class="faq-stack">
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Why are raw Shopee prices large integers like 529900000?</span></h3>
+          <p>Shopee scales all monetary values in get_pc JSON by 100,000. Dividing 529900000 by 100,000 yields MYR 5,299.00 accurately without floating-point errors.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Can my repricing engine detect when a competitor goes out of stock?</span></h3>
+          <p>Yes. Inspect models[].normal_stock and item.item_status to automatically trigger margin-recovery repricing rules on stockouts.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>How do you handle Shopee anti-bot rate limits at high concurrency?</span></h3>
+          <p>Our residential proxy rotation and dynamic signature resolvers scale horizontally while billing only for clean HTTP 200 responses.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Is there a monthly minimum spend?</span></h3>
+          <p>No monthly retainers—usage is billed transparently at $5 per 1,000 successful requests per selected market.</p>
+        </div>
+        </div>
+        <div class="related-links-grid mt-4">
+          <a class="related-link-pill" href="docs/shopee-get-pc-json-schema.html">get_pc JSON Schema Guide <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="shopee-map-compliance-monitoring.html">MAP Compliance Monitoring <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="docs/nodusdata-vs-bright-data-apify-oxylabs.html">Scraping API Benchmark <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="amazon-scraper-api.html">Amazon Scraper API <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-container">
+        <div class="contact-card glass-card">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="section-tag">REPRICING API DESK</div>
+              <h2 class="contact-title">Integrate Live Shopee Pricing Today</h2>
+              <p class="contact-text">Provision sandbox and production API keys with full get_pc raw JSON documentation for your repricing platform.</p>
+              <div class="contact-email-wrapper">
+                <span class="email-label">Official Contact</span>
+                <div class="email-display-box">
+                  <i class="fa-regular fa-envelope"></i>
+                  <!--email_off--><span class="email-text">contact@nodusdatahq.com</span><!--/email_off-->
+                </div>
+              </div>
+            </div>
+            <div class="contact-action-col text-center">
+              <h3>Instant Sandbox Key Provisioning</h3>
+              <p class="mb-4">Speak directly with our data engineering team—under 1 hour response.</p>
+              <button class="btn btn-lg btn-primary btn-glow btn-block" id="btn-open-modal">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Open Quick Inquiry Form</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="contact-modal">
+    <div class="modal-card glass-card">
+      <button aria-label="Close modal" class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h3 class="modal-title">Shopee Repricing API Inquiry</h3>
+        <p class="modal-subtitle">Configure low-latency price & variation REST endpoints.</p>
+      </div>
+      <form class="modal-form" id="pricing-api-form">
+        <div class="form-group">
+          <label class="form-label" for="modal-name">Company / Name</label>
+          <input class="form-input" id="modal-name" name="name" placeholder="e.g. Acme Analytics" required="" type="text"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-email">Work Email</label>
+          <input class="form-input" id="modal-email" name="email" placeholder="team@company.com" required="" type="email"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-market">Target Shopee Markets</label>
+          <select class="form-select" id="modal-market" name="market" required="">
+            <option disabled="" selected="" value="">Select Primary Market</option>
+              <option value="All 12 Global Markets">All 12 Global Shopee Markets</option>
+              <option value="Southeast Asia Region">Southeast Asia (SG, MY, TH, PH, VN, ID, KH, LA)</option>
+              <option value="Latin America Region">Latin America (BR, MX, AR)</option>
+              <option value="East Asia Region">East Asia (Taiwan)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-message">Volume &amp; Delivery Requirements</label>
+          <textarea class="form-textarea" id="modal-message" name="message" placeholder="Specify target volume and preferred delivery (REST API, S3, GCS, Webhook)..." required="" rows="3"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Submit Inquiry</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Inquiry sent to contact@nodusdatahq.com!</span>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="index.html">
+          <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+          <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+        </a>
+        <p class="footer-tagline">Enterprise-grade live product intelligence across global e-commerce marketplaces with complete PDP get_pc raw JSON coverage.</p>
+      </div>
+      <div class="footer-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; width: 100%;">
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Enterprise Solutions</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="shopee-enterprise-brand-protection.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Brand Protection &amp; Counterfeits</a></li>
+            <li><a href="shopee-map-compliance-monitoring.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">MAP Compliance Monitoring</a></li>
+            <li><a href="shopee-price-intelligence-repricing-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Price Intelligence &amp; Repricing API</a></li>
+            <li><a href="shopee-data-for-scraping-vendors-daas.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">White-Label Scraping DaaS</a></li>
+            <li><a href="shopee-market-intelligence-hedge-funds.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Alternative Data for Hedge Funds</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Regional Shopee APIs</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;">
+            <li><a href="shopee-brazil-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Brazil</a></li>
+            <li><a href="shopee-mexico-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Mexico</a></li>
+            <li><a href="shopee-argentina-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Argentina</a></li>
+            <li><a href="shopee-singapore-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Singapore</a></li>
+            <li><a href="shopee-malaysia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Malaysia</a></li>
+            <li><a href="shopee-thailand-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Thailand</a></li>
+            <li><a href="shopee-philippines-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Philippines</a></li>
+            <li><a href="shopee-vietnam-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Vietnam</a></li>
+            <li><a href="shopee-indonesia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Indonesia</a></li>
+            <li><a href="shopee-cambodia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Cambodia</a></li>
+            <li><a href="shopee-laos-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Laos</a></li>
+            <li><a href="shopee-taiwan-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Taiwan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Multi-Marketplace APIs</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="amazon-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Amazon Scraper API</a></li>
+            <li><a href="walmart-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Walmart Scraper API</a></li>
+            <li><a href="ebay-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">eBay Scraper API</a></li>
+            <li><a href="tiktok-shop-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">TikTok Shop API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Company, Docs &amp; Legal</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="docs/index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Developer Documentation</a></li>
+            <li><a href="docs/shopee-get-pc-json-schema.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">get_pc JSON Schema Guide</a></li>
+            <li><a href="docs/nodusdata-vs-bright-data-apify-oxylabs.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Scraping API Comparison</a></li>
+            <li><a href="about.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">About NodusData</a></li>
+            <li><a href="privacy.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Privacy Policy</a></li>
+            <li><a href="terms.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Terms of Service &amp; SLA</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <p class="copyright" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">© 2026 NodusData Enterprise. All rights reserved.</p>
+    </div>
+    <div class="footer-disclaimer text-center" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted);">
+      <p><i class="fa-solid fa-shield-halved text-accent"></i> <strong>Independent Data Provider Disclaimer:</strong> NodusData is an independent third-party market intelligence and web data extraction provider. All third-party platform names, trademarks, and logos belong to their respective owners and are referenced strictly for identification and formatting capabilities.</p>
+    </div>
+  </div>
 </footer>
-<script src="script.js"></script>
+  <script defer="" src="script.js"></script>
 </body>
 </html>

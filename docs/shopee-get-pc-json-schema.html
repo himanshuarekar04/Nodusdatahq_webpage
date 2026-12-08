@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Shopee get_pc Raw JSON Schema &amp; Field Reference | NodusData Docs</title>
+  <meta content="Complete technical guide to Shopee PDP get_pc raw JSON payloads: data.item, models[], tier_variations[], product_price / 100000 scaling, shipping, and shop_vouchers." name="description"/>
+  <meta content="index, follow" name="robots"/>
+  <meta content="strict-origin-when-cross-origin" name="referrer"/>
+  <link href="https://nodusdatahq.com/docs/shopee-get-pc-json-schema.html" rel="canonical"/>
+  <meta content="Shopee get_pc Raw JSON Schema &amp; Field Reference | NodusData Docs" property="og:title"/>
+  <meta content="Documented field dictionary for Shopee get_pc JSON responses including models, tier_variations, and price scaling." property="og:description"/>
+  <meta content="article" property="og:type"/>
+  <meta content="https://nodusdatahq.com/docs/shopee-get-pc-json-schema.html" property="og:url"/>
+  <meta content="NodusData" property="og:site_name"/>
+  <meta content="https://nodusdatahq.com/og-image.png" property="og:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Shopee get_pc Raw JSON Schema &amp; Field Reference" name="twitter:title"/>
+  <meta content="Documented field dictionary for Shopee get_pc JSON responses." name="twitter:description"/>
+  <meta content="https://nodusdatahq.com/og-image.png" name="twitter:image"/>
+  <link href="../favicon.png" rel="icon" sizes="512x512" type="image/png"/>
+  <link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Shopee get_pc Raw JSON Schema & Field Reference",
+      "description": "Technical guide to parsing Shopee PDP get_pc JSON objects returned by NodusData.",
+      "author": { "@type": "Organization", "name": "NodusData Enterprise" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NodusData Enterprise",
+        "logo": { "@type": "ImageObject", "url": "https://nodusdatahq.com/favicon.png" }
+      },
+      "dateModified": "2026-12-08"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nodusdatahq.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Developer Docs", "item": "https://nodusdatahq.com/docs/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "Shopee get_pc JSON Schema", "item": "https://nodusdatahq.com/docs/shopee-get-pc-json-schema.html" }
+      ]
+    }
+  ]
+  </script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="../style.css" rel="stylesheet"/>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-radial-glow"></div>
+  <header class="site-header" id="header">
+    <div class="header-container">
+      <a class="logo" href="../index.html">
+        <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+        <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="index.html">Docs Hub</a>
+        <a class="nav-link" href="#price-scaling">Price Scaling</a>
+        <a class="nav-link" href="#field-dictionary">Field Dictionary</a>
+        <a class="nav-link" href="#variation-mapping">Variations</a>
+      </nav>
+      <div class="header-actions">
+        <button aria-label="Toggle navigation" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        <a class="btn btn-primary btn-sm" href="../index.html#contact">Get API Key</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section">
+      <div class="section-container">
+        <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+          <a href="../index.html">Home</a>
+          <span class="crumb-sep">/</span>
+          <a href="index.html">Developer Docs</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Shopee get_pc JSON Schema</span>
+        </nav>
+        <div class="hero-badge-pill">
+          <i class="fa-solid fa-code badge-shield-icon"></i>
+          <span class="badge-text-main">Technical Reference</span>
+          <span class="badge-dot-sep">•</span>
+          <span class="badge-text-sub">Native PDP Payload</span>
+        </div>
+        <h1 class="hero-title">Shopee <code>get_pc</code> Raw JSON Schema &amp; Field Reference</h1>
+        <p class="hero-subheadline" style="max-width: 820px;">
+          NodusData returns the complete, untruncated Shopee Product Detail Page (<code>get_pc</code>) payload under the root <code>data</code> object. Below is the exact schema verified against our live production payload (<a class="text-accent" href="../sample.json">sample.json</a>).
+        </p>
+
+        <div class="callout-box mt-4" id="price-scaling">
+          <h2 style="font-size: 1.25rem;">Critical Rule: Shopee Integer Price Scaling (<code>÷ 100,000</code>)</h2>
+          <p class="mt-3">
+            In Shopee's native <code>get_pc</code> JSON, monetary fields such as <code>product_price.price.single_value</code>, <code>price_before_discount.single_value</code>, <code>models[].price</code>, and <code>shop_vouchers[].min_spend</code> are stored as <strong>64-bit integers scaled by 100,000</strong> to avoid floating-point drift across currencies.
+          </p>
+          <p class="mt-3">
+            For example, in our live Brazil payload: <code>115842000 ÷ 100000 = R$ 1,158.42</code> (with <code>price_before_discount = 135700000 → R$ 1,357.00</code>, matching <code>discount: 15</code>).
+          </p>
+        </div>
+
+        <div class="glass-card data-table-wrapper mt-4" id="field-dictionary">
+          <h2 class="mb-3" style="font-size: 1.4rem;">Top-Level <code>data</code> Objects</h2>
+          <table class="data-table">
+            <thead>
+              <tr><th>JSON Path</th><th>Type</th><th>Key Attributes &amp; Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>data.item</code></td><td>Object</td><td>Core listing metadata: <code>item_id</code>, <code>shop_id</code>, <code>title</code>, <code>currency</code>, <code>brand</code>, <code>brand_id</code>, <code>cat_id</code>, <code>shop_location</code>, <code>models[]</code>, <code>tier_variations[]</code>, <code>attributes[]</code>.</td></tr>
+              <tr><td><code>data.product_price</code></td><td>Object</td><td>Live display pricing: <code>discount</code>, <code>price.single_value</code>, <code>price_before_discount.single_value</code>, <code>installment_info.recommended_plan</code> (e.g., 12x installments in Brazil).</td></tr>
+              <tr><td><code>data.item.models[]</code></td><td>Array&lt;Object&gt;</td><td>SKU matrix per variant: <code>model_id</code>, <code>name</code>, <code>price</code>, <code>normal_stock</code> / <code>price_stocks[]</code>, <code>promotion_id</code>, and <code>extinfo.tier_index[]</code>.</td></tr>
+              <tr><td><code>data.item.tier_variations[]</code></td><td>Array&lt;Object&gt;</td><td>Option definitions: <code>name</code> (e.g. <code>"Cor"</code>), <code>name_tr</code> (<code>"Color"</code>), <code>options[]</code>, <code>options_tr[]</code>, and <code>images[]</code> hashes.</td></tr>
+              <tr><td><code>data.product_review</code></td><td>Object</td><td>Rating breakdown: <code>rating_star</code>, <code>rating_count[]</code> (total + 1★–5★ array), <code>total_rating_count</code>, <code>liked_count</code>, <code>cmt_count</code>.</td></tr>
+              <tr><td><code>data.product_shipping</code></td><td>Object</td><td>Logistics channels: <code>free_shipping</code>, <code>shipping_fee_info</code>, <code>grouped_channel_infos_by_service_type</code>, <code>pre_selected_shipping_channel</code>, <code>has_free_return</code>.</td></tr>
+              <tr><td><code>data.shop_vouchers[]</code></td><td>Array&lt;Object&gt;</td><td>Active store coupons: <code>promotionid</code>, <code>voucher_code</code>, <code>min_spend</code>, <code>used_price</code>.</td></tr>
+              <tr><td><code>data.shop_detailed</code></td><td>Object</td><td>Merchant metadata: <code>shopid</code>, <code>userid</code>, <code>account.username</code>, <code>is_shopee_verified</code>, <code>is_preferred_plus_seller</code>, <code>is_official_shop</code>, <code>vacation</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block-card glass-card mt-4" id="variation-mapping">
+          <h2>Mapping <code>tier_variations</code> to <code>models[]</code> in Python</h2>
+          <p class="mt-3 mb-3">Use <code>price / 100000</code> and <code>extinfo.tier_index</code> to normalize every SKU variant into clean tabular records:</p>
+          <pre>import requests
+
+resp = requests.get(
+    "https://api.nodusdatahq.com/v1/shopee/product",
+    headers={"Authorization": "Bearer YOUR_NODUSDATA_API_KEY"},
+    params={"market": "br", "item_id": "26544750990", "shop_id": "440707495"}
+).json()
+
+item = resp["data"]["item"]
+for model in item.get("models", []):
+    human_price = model["price"] / 100_000
+    print(f"SKU {model['model_id']} | {model['name']} | {item['currency']} {human_price:,.2f} | stock={model.get('normal_stock')}")</pre>
+        </div>
+
+        <div class="glass-card p-4 mt-4 text-center">
+          <h2>Related Guides &amp; Endpoints</h2>
+          <div class="related-links-grid">
+            <a class="related-link-pill" href="nodusdata-vs-bright-data-apify-oxylabs.html">Compare NodusData vs Bright Data &amp; Apify</a>
+            <a class="related-link-pill" href="../shopee-price-intelligence-repricing-api.html">Dynamic Repricing API</a>
+            <a class="related-link-pill" href="../shopee-map-compliance-monitoring.html">MAP Compliance Feed</a>
+            <a class="related-link-pill" href="../shopee-brazil-api.html">Shopee Brazil API</a>
+            <a class="related-link-pill" href="../shopee-indonesia-api.html">Shopee Indonesia API</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-container text-center">
+      <p class="copyright" style="color: var(--text-muted); font-size: 0.85rem;">© 2026 NodusData Enterprise. All rights reserved. • <a href="../index.html">Home</a> • <a href="../privacy.html">Privacy Policy</a> • <a href="../terms.html">Terms of Service &amp; SLA</a></p>
+    </div>
+  </footer>
+  <script defer src="../script.js"></script>
+</body>
+</html>

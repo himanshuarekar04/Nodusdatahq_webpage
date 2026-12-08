@@ -1,306 +1,529 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>eBay Scraper API &amp; Auction Data Feed | NodusData</title>
-<meta content="High-speed eBay Scraper API. Extract live auction bids, buy-it-now pricing, item specifics, and seller feedback across all global eBay sites." name="description"/>
-<meta content="eBay Scraper API, eBay product data API, eBay price tracker API, eBay sold listings scraper, Bright Data eBay alternative, Oxylabs eBay API alternative, NodusData HQ" name="keywords"/>
-<meta content="index, follow, noarchive" name="robots"/>
-<!-- Canonical URL -->
-<link href="https://nodusdatahq.com/ebay-scraper-api.html" rel="canonical"/>
-<!-- OpenGraph Meta Tags -->
-<meta content="eBay Scraper API &amp; Auction Data Feed | NodusData" property="og:title"/>
-<meta content="High-speed eBay Scraper API. Extract live auction bids, buy-it-now pricing, item specifics, and seller feedback across all global eBay sites." property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="https://nodusdatahq.com/ebay-scraper-api.html" property="og:url"/>
-<!-- Favicons & Google Search Brand Icons -->
-<link href="favicon.png" rel="icon" sizes="512x512" type="image/png"/>
-<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="favicon.png" rel="shortcut icon"/>
-<link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
-<!-- JSON-LD Structured Data Suite -->
-<script type="application/ld+json">
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>eBay Scraper API & Auction Data Feed | NodusData</title>
+  <meta content="High-speed eBay Scraper API for live auction bids, Buy-It-Now pricing, completed/sold price benchmarks, item specifics, and seller feedback across US, UK, DE & AU." name="description"/>
+  <meta content="index, follow" name="robots"/>
+  <meta content="strict-origin-when-cross-origin" name="referrer"/>
+  <link href="https://nodusdatahq.com/ebay-scraper-api.html" rel="canonical"/>
+  <meta content="eBay Scraper API & Auction Data Feed | NodusData" property="og:title"/>
+  <meta content="High-speed eBay Scraper API for live auction bids, Buy-It-Now pricing, completed/sold price benchmarks, item specifics, and seller feedback across US, UK, DE & AU." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://nodusdatahq.com/ebay-scraper-api.html" property="og:url"/>
+  <meta content="NodusData" property="og:site_name"/>
+  <meta content="https://nodusdatahq.com/og-image.png" property="og:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="eBay Scraper API & Auction Data Feed | NodusData" name="twitter:title"/>
+  <meta content="High-speed eBay Scraper API for live auction bids, Buy-It-Now pricing, completed/sold price benchmarks, item specifics, and seller feedback across US, UK, DE & AU." name="twitter:description"/>
+  <meta content="https://nodusdatahq.com/og-image.png" name="twitter:image"/>
+  <link href="favicon.png" rel="icon" sizes="512x512" type="image/png"/>
+  <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="favicon.ico" rel="alternate icon"/>
+  <link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+  <script type="application/ld+json">
   [
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "eBay Product Data Extraction API & Cloud Data Feeds",
-      "provider": {
-        "@type": "Organization",
-        "name": "NodusData HQ"
-      },
-      "serviceType": "E-Commerce Market Intelligence & eBay Scraping API",
-      "areaServed": ["United States", "United Kingdom", "Germany", "Australia"],
-      "description": "High-throughput dedicated REST API and direct cloud data feeds for eBay product listings, auction bid counts, and sold price index metrics."
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "eBay Product Data Extraction API & Cloud Data Feeds",
+    "provider": {
+      "@type": "Organization",
+      "name": "NodusData Enterprise",
+      "url": "https://nodusdatahq.com/"
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "NodusData eBay API Engine",
-      "applicationCategory": "BusinessApplication",
-      "offers": {
-        "@type": "Offer",
+    "serviceType": "E-Commerce Market Intelligence & eBay Scraping API",
+    "areaServed": [
+      "United States",
+      "United Kingdom",
+      "Germany",
+      "Australia"
+    ],
+    "description": "High-speed eBay Scraper API for live auction bids, Buy-It-Now pricing, completed/sold price benchmarks, item specifics, and seller feedback across US, UK, DE & AU."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NodusData eBay API Engine",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
         "price": "5.00",
         "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "5.00",
-          "priceCurrency": "USD",
-          "unitText": "1,000 successful requests"
-        }
+        "unitText": "1,000 successful requests (starting tier)"
       }
     }
-  ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does the eBay API extract structured Item Specifics like MPN and UPC?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every listing response parses the full Item Specifics table (Brand, Model, MPN, UPC/EAN, and compatibility metadata) as clean key-value JSON."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I track both active auctions and completed/sold listings?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can query active listing status, real-time bid counts, or sold-listing price benchmarks for valuation models."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does NodusData handle eBay rate limits and bot checks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our infrastructure distributes requests across localized residential proxies with automated challenge handling, returning clean HTTP 200 JSON."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you offer zero-code S3 or Parquet delivery?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We deliver scheduled snapshots directly to AWS S3, Google Cloud Storage, or custom webhook endpoints."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://nodusdatahq.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Multi-Marketplace APIs",
+        "item": "https://nodusdatahq.com/index.html#platforms"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "eBay Scraper API",
+        "item": "https://nodusdatahq.com/ebay-scraper-api.html"
+      }
+    ]
+  }
+]
   </script>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<link href="style.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="bg-radial-glow"></div>
-<header class="site-header" id="header">
-<div class="top-announcement-bar">
-<div class="announcement-container">
-<span class="announcement-badge"><i class="fa-brands fa-ebay"></i> EBAY DATA PIPELINE</span>
-<span class="announcement-text"><strong>High-Speed eBay Auction &amp; Buy-It-Now API</strong> at 99.99% Uptime!</span>
-<a class="announcement-link" href="#contact">Get API Access <i class="fa-solid fa-arrow-right"></i></a>
-</div>
-</div>
-<div class="header-container">
-<a class="logo" href="index.html">
-<div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
-<span class="logo-text">Nodus<span class="logo-accent">Data HQ</span></span>
-</a>
-<nav class="main-nav" id="main-nav">
-<a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
-<a class="nav-link" href="#features">Features</a>
-<a class="nav-link" href="#coverage">Coverage</a>
-<a class="nav-link" href="#contact">Contact</a>
-</nav>
-<div class="header-actions">
-<button aria-label="Toggle navigation menu" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
-<a class="btn btn-primary btn-nav-contact" href="#contact">Request eBay API Key</a>
-</div>
-</div>
-</header>
-<main>
-<!-- HERO SECTION -->
-<section class="hero-section" id="hero">
-<div class="hero-container">
-<div class="hero-left">
-<div class="hero-badge-pill">
-<i class="fa-brands fa-ebay badge-shield-icon"></i>
-<span class="badge-text-main">Enterprise eBay Scraper API</span>
-<span class="badge-dot-sep">•</span>
-<span class="badge-text-sub">99.99% Guaranteed Uptime</span>
-</div>
-<h1 class="hero-title">
-            Real-Time eBay Auction &amp; Secondary Market Scraping API
-          </h1>
-<p class="hero-subheadline">
-            Extract 99.8%+ accurate eBay product data, live Auction vs. Buy-It-Now price tiers, seller feedback percentages, historical sold item prices, and item condition ratings across eBay US, UK, DE, &amp; AU.
-          </p>
-<div class="hero-cta-group">
-<a class="btn btn-lg btn-primary btn-glow" href="#contact" id="btn-open-modal-hero">
-<i class="fa-solid fa-key"></i>
-<span>Get eBay API Credentials</span>
-</a>
-<a class="btn btn-lg btn-secondary" href="#features">
-<i class="fa-solid fa-cubes"></i>
-<span>View Data Capabilities</span>
-</a>
-</div>
-</div>
-<div class="hero-right text-center">
-<div class="glass-card p-4">
-<div class="metric-icon-wrapper mb-3" style="margin:0 auto 1rem;">
-<i class="fa-brands fa-ebay text-accent" style="font-size:2.5rem;"></i>
-</div>
-<h3>Historical Sold Data Index</h3>
-<p class="text-secondary">Track real-time secondary market valuation and historic sold price trends effortlessly.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- FEATURES -->
-<section class="section" id="features">
-<div class="section-container">
-<div class="section-header text-center">
-<div class="section-tag">KEY CAPABILITIES</div>
-<h2 class="section-title">Why Resellers &amp; Data Platforms Choose Our eBay API</h2>
-<p class="section-subtitle">Secondary market price indexing and seller reputation feeds built for high 99.99% uptime.</p>
-</div>
-<div class="why-us-grid">
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-gavel"></i></div>
-<h3>Auction vs. Buy-It-Now</h3>
-<p>Track current bid counts, reserve price status, auction end timestamps, and instant Buy-It-Now pricing.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
-<h3>Historical Sold Prices</h3>
-<p>Extract verified completed and sold listing price benchmarks for accurate secondary market valuations.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-user-check"></i></div>
-<h3>Seller Feedback &amp; Metrics</h3>
-<p>Extract Top Rated Plus seller status, positive feedback percentages, total sold counts, and store locations.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-diagram-project"></i></div>
-<h3>Direct Cloud Streaming</h3>
-<p>Deliver untruncated JSON, CSV, or Parquet datasets directly to your AWS S3 bucket, Google Cloud Storage, or Snowflake warehouse.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- CONTACT SECTION -->
-<section class="section contact-section" id="contact">
-<div class="section-container">
-<div class="contact-card glass-card">
-<div class="contact-grid">
-<div class="contact-info">
-<div class="section-tag">EBAY API DESK</div>
-<h2 class="contact-title">Get Production eBay API Keys</h2>
-<p class="contact-text">
-                Discuss custom request volume tiers, sandbox credentials, or direct cloud pipeline integration for your eBay data needs.
-              </p>
-<div class="contact-email-wrapper">
-<span class="email-label">Official Contact</span>
-<div class="email-display-box">
-<i class="fa-regular fa-envelope"></i>
-<!--email_off--><span class="email-text">contact@nodusdatahq.com</span><!--/email_off-->
-</div>
-</div>
-</div>
-<div class="contact-action-col text-center">
-<h3>Request eBay API Credentials</h3>
-<p class="mb-4">Instant sandbox key provisioning &amp; custom volume quotes.</p>
-<button class="btn btn-lg btn-primary btn-glow btn-block" id="btn-open-modal">
-<i class="fa-solid fa-paper-plane"></i>
-<span>Open eBay API Inquiry Form</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-</main>
-<!-- MODAL WINDOW -->
-<div class="modal-backdrop" id="contact-modal">
-<div class="modal-card glass-card">
-<button aria-label="Close modal" class="modal-close" id="modal-close">×</button>
-<div class="modal-header">
-<h3 class="modal-title">eBay API Credentials Inquiry</h3>
-<p class="modal-subtitle">Configure dedicated eBay REST API keys or S3 data feeds.</p>
-</div>
-<form class="modal-form" id="vendor-inquiry-form">
-<div class="form-group">
-<label class="form-label" for="modal-name">Company / Product Name</label>
-<input class="form-input" id="modal-name" name="name" placeholder="e.g. MarketValue Analytics" required="" type="text"/>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-email">Business Email</label>
-<input class="form-input" id="modal-email" name="email" placeholder="partner@company.com" required="" type="email"/>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-market">Target eBay Region</label>
-<select class="form-select" id="modal-market" name="market" required="">
-<option disabled="" selected="" value="">Select Primary Region</option>
-<option value="eBay US">eBay United States (ebay.com)</option>
-<option value="eBay UK &amp; EU">eBay UK &amp; Europe (ebay.co.uk, ebay.de)</option>
-<option value="eBay Australia">eBay Australia (ebay.com.au)</option>
-<option value="All eBay Regions">All eBay Regions</option>
-</select>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-message">Expected Request Volume &amp; Delivery Format</label>
-<textarea class="form-textarea" id="modal-message" name="message" placeholder="Specify your monthly volume requirements and delivery method (REST API, S3, Webhook)..." required="" rows="3"></textarea>
-</div>
-<button class="btn btn-primary btn-block" type="submit">
-<i class="fa-solid fa-paper-plane"></i>
-<span>Submit eBay API Request</span>
-</button>
-</form>
-</div>
-</div>
-<div class="toast" id="toast">
-<i class="fa-solid fa-circle-check text-accent"></i>
-<span id="toast-message">Inquiry sent successfully!</span>
-</div>
-<footer class="site-footer">
-<div class="footer-container">
-<div class="footer-top">
-<div class="footer-brand">
-<a class="logo" href="index.html">
-<div class="logo-icon">
-<i class="fa-solid fa-circle-nodes"></i>
-</div>
-<span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
-</a>
-<p class="footer-tagline">Enterprise-grade live product intelligence across global e-commerce marketplaces with complete PDP get_pc raw JSON coverage.</p>
-</div>
-<div class="footer-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; width: 100%;">
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Enterprise Solutions</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="shopee-enterprise-brand-protection.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Brand Protection &amp; Counterfeits</a></li>
-<li><a href="shopee-map-compliance-monitoring.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">MAP Compliance Monitoring</a></li>
-<li><a href="shopee-price-intelligence-repricing-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Price Intelligence &amp; Repricing API</a></li>
-<li><a href="shopee-data-for-scraping-vendors-daas.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">White-Label Scraping DaaS</a></li>
-<li><a href="shopee-market-intelligence-hedge-funds.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Alternative Data for Hedge Funds</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Regional Shopee APIs</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;">
-<li><a href="shopee-brazil-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Brazil</a></li>
-<li><a href="shopee-mexico-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Mexico</a></li>
-<li><a href="shopee-argentina-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Argentina</a></li>
-<li><a href="shopee-singapore-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Singapore</a></li>
-<li><a href="shopee-malaysia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Malaysia</a></li>
-<li><a href="shopee-thailand-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Thailand</a></li>
-<li><a href="shopee-philippines-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Philippines</a></li>
-<li><a href="shopee-vietnam-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Vietnam</a></li>
-<li><a href="shopee-indonesia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Indonesia</a></li>
-<li><a href="shopee-cambodia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Cambodia</a></li>
-<li><a href="shopee-laos-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Laos</a></li>
-<li><a href="shopee-taiwan-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Taiwan</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Multi-Marketplace APIs</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="amazon-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Amazon Scraper API</a></li>
-<li><a href="walmart-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Walmart Scraper API</a></li>
-<li><a href="ebay-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">eBay Scraper API</a></li>
-<li><a href="tiktok-shop-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">TikTok Shop API</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Company &amp; Legal</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Home / Data Platform</a></li>
-<li><a href="index.html#contact" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Contact Enterprise Sales</a></li>
-<li><a class="modal-trigger" data-modal="privacy" href="#privacy-modal" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Privacy Policy</a></li>
-<li><a class="modal-trigger" data-modal="terms" href="#terms-modal" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Terms of Service &amp; SLA</a></li>
-</ul>
-</div>
-</div>
-</div>
-<div class="footer-bottom" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-<p class="copyright" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">© 2026 NodusData Enterprise. All rights reserved.</p>
-</div>
-<div class="footer-disclaimer text-center" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted);">
-<p><i class="fa-solid fa-shield-halved text-accent"></i> <strong>Independent Data Provider Disclaimer:</strong> NodusData is an independent third-party market intelligence and web data extraction provider. All third-party platform names, trademarks, and logos belong to their respective owners and are referenced strictly for identification and formatting capabilities.</p>
-</div>
-</div>
+  <div class="bg-grid"></div>
+  <div class="bg-radial-glow"></div>
+  <header class="site-header" id="header">
+    <div class="top-announcement-bar">
+      <div class="announcement-container">
+        <span class="announcement-badge"><i class="fa-brands fa-ebay"></i> EBAY DATA PIPELINE</span>
+        <span class="announcement-text"><strong>eBay Auction &amp; Sold-Price Index API</strong> — starting at $5 / 1k successful requests with 99.99% uptime SLA</span>
+        <a class="announcement-link" href="#contact">Get API Access <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="header-container">
+      <a class="logo" href="index.html">
+        <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+        <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#coverage">Coverage</a>
+        <a class="nav-link" href="#schema">JSON Schema</a>
+        <a class="nav-link" href="#pricing">Pricing &amp; SLA</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button aria-label="Toggle navigation menu" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        <a class="btn btn-primary btn-nav-contact" href="#contact">Request eBay API Key</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section" id="hero">
+      <div class="hero-container">
+        <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep">/</span>
+          <a href="index.html#platforms">Multi-Marketplace APIs</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">eBay Scraper API</span>
+        </nav>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-badge-pill">
+              <i class="fa-brands fa-ebay badge-shield-icon"></i>
+              <span class="badge-text-main">Enterprise eBay Scraper API</span>
+              <span class="badge-dot-sep">•</span>
+              <span class="badge-text-sub">Auctions, BIN & Sold Benchmarks</span>
+            </div>
+            <h1 class="hero-title">Real-Time eBay Auction &amp; Secondary Market Scraping API</h1>
+            <p class="hero-subheadline">Extract 99.8%+ accurate eBay product data across eBay US, UK, Germany, and Australia—covering live Auction bids vs. Buy-It-Now pricing, item condition specifics, historical sold price benchmarks, and Top Rated seller metrics.</p>
+            <div class="hero-cta-group">
+              <a class="btn btn-lg btn-primary btn-glow" href="#contact" id="btn-open-modal-hero">
+                <i class="fa-solid fa-key"></i>
+                <span>Get eBay API Credentials</span>
+              </a>
+              <a class="btn btn-lg btn-secondary" href="#schema">
+                <i class="fa-solid fa-code"></i>
+                <span>View JSON Payload</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-right text-center">
+            <div class="glass-card p-4">
+              <div class="metric-icon-wrapper mb-3" style="margin:0 auto 1rem;">
+                <i class="fa-brands fa-ebay text-accent" style="font-size:2.4rem;"></i>
+              </div>
+              <h2 style="font-size: 1.45rem;">Completed &amp; Sold Price Index</h2>
+              <p class="text-secondary mt-3">Power secondary market valuation engines, collectibles pricing, and refurbishment arbitrage with verified sold-listing feeds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">KEY CAPABILITIES</div>
+          <h2 class="section-title">Why Resellers &amp; Data Platforms Choose Our eBay API</h2>
+          <p class="section-subtitle">Secondary-market pricing and auction intelligence engineered for real-time recommerce platforms.</p>
+        </div>
+        <div class="why-us-grid">
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-gavel"></i></div>
+          <h3>Auction vs. Buy-It-Now Signals</h3>
+          <p>Capture current bid counts, minimum next bid, Best Offer eligibility, auction end timestamps, and instant BIN pricing.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <h3>Completed &amp; Sold Benchmarks</h3>
+          <p>Extract historical sold prices and ended listing outcomes for accurate electronics, auto-parts, and collectibles valuation.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-user-check"></i></div>
+          <h3>Seller Feedback &amp; Item Specifics</h3>
+          <p>Parse structured item condition (New, Open Box, Refurbished), MPN/UPC identifiers, and Top Rated Plus seller trust scores.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-diagram-project"></i></div>
+          <h3>Direct Cloud Streaming</h3>
+          <p>Export normalized JSON, CSV, or Parquet datasets straight into AWS S3, GCS, Snowflake, or webhook endpoints.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="coverage">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">MARKET COVERAGE &amp; ROUTING</div>
+          <h2 class="section-title">Supported eBay Global Sites</h2>
+          <p class="section-subtitle">Localized residential routing across major eBay regional marketplaces.</p>
+        </div>
+        <div class="glass-card data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr><th>Region / Channel</th><th>Currency</th><th>Routing / Localization</th><th>Extracted Signals</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>eBay US (ebay.com)</strong></td><td>USD ($)</td><td>US Domestic & Global Shipping</td><td>Auctions, BIN, Refurbished, Sold Comps</td></tr>
+            <tr><td><strong>eBay UK (ebay.co.uk)</strong></td><td>GBP (£)</td><td>UK Postcodes / Royal Mail</td><td>VAT-inclusive prices, Condition grades</td></tr>
+            <tr><td><strong>eBay Germany (ebay.de)</strong></td><td>EUR (€)</td><td>DE Postcodes / DHL</td><td>Auto parts fitment, MPN/EAN attributes</td></tr>
+            <tr><td><strong>eBay Australia (ebay.com.au)</strong></td><td>AUD (A$)</td><td>AU Postcodes</td><td>Local pickup, Seller feedback, Watchers count</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schema">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">API PAYLOAD &amp; SCHEMA</div>
+          <h2 class="section-title">Sample Request &amp; JSON Response Schema</h2>
+          <p class="section-subtitle">Clean, predictable JSON returned via REST API or delivered in bulk to S3, GCS, or Snowflake.</p>
+        </div>
+        <div class="code-block-card glass-card">
+          <h3 class="mb-3"><i class="fa-solid fa-terminal text-accent"></i> cURL Request Example</h3>
+          <pre>curl -X GET &quot;https://api.nodusdatahq.com/v1/ebay/item?domain=ebay.com&amp;item_id=387109482716&quot; \
+  -H &quot;Authorization: Bearer YOUR_NODUSDATA_API_KEY&quot; \
+  -H &quot;Accept: application/json&quot;</pre>
+          <h3 class="mt-4 mb-3"><i class="fa-solid fa-brackets-curly text-accent"></i> Sample JSON Response</h3>
+          <pre>{
+  &quot;item_id&quot;: &quot;387109482716&quot;,
+  &quot;domain&quot;: &quot;ebay.com&quot;,
+  &quot;title&quot;: &quot;Sony WH-1000XM5 Wireless Noise Canceling Headphones - Black&quot;,
+  &quot;listing_type&quot;: &quot;FixedPrice&quot;,
+  &quot;condition&quot;: &quot;Certified - Refurbished&quot;,
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;price&quot;: 219.99,
+  &quot;shipping_cost&quot;: 0.00,
+  &quot;bid_count&quot;: 0,
+  &quot;quantity_available&quot;: 14,
+  &quot;quantity_sold&quot;: 342,
+  &quot;seller&quot;: {
+    &quot;username&quot;: &quot;secondipity&quot;,
+    &quot;feedback_percentage&quot;: 99.4,
+    &quot;top_rated_plus&quot;: true
+  },
+  &quot;item_specifics&quot;: {
+    &quot;Brand&quot;: &quot;Sony&quot;,
+    &quot;MPN&quot;: &quot;WH1000XM5/B&quot;,
+    &quot;Connectivity&quot;: &quot;Bluetooth&quot;
+  }
+}</pre>
+        </div>
+        <div class="glass-card data-table-wrapper mt-4">
+          <h3 class="mb-3">Key Extracted Fields</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>item_id</code></td><td>String</td><td>Unique eBay legacy/REST item listing identifier</td></tr>
+            <tr><td><code>listing_type</code></td><td>String</td><td>Auction, FixedPrice (Buy-It-Now), or AuctionWithBIN</td></tr>
+            <tr><td><code>condition</code></td><td>String</td><td>Standardized condition grade and condition description</td></tr>
+            <tr><td><code>quantity_sold / bid_count</code></td><td>Integer</td><td>Units sold or active auction bid count</td></tr>
+            <tr><td><code>item_specifics</code></td><td>Object</td><td>Key-value pairs for Brand, MPN, UPC, EAN, and fitment</td></tr>
+            <tr><td><code>seller</code></td><td>Object</td><td>Seller handle, feedback score, percentage, and Top Rated status</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">TRANSPARENT PRICING &amp; SLA</div>
+          <h2 class="section-title">Success-Only Billing &amp; Guaranteed Uptime</h2>
+          <p class="section-subtitle">eBay API plans start at $5.00 per 1,000 successful HTTP 200 requests, with custom enterprise volume pricing for continuous sold-index tracking.</p>
+        </div>
+        <div class="why-us-grid">
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-tag"></i></div>
+            <h3>$5 / 1,000 Requests</h3>
+            <p>Pay strictly for HTTP 200 validated JSON responses. Blocked retries and anti-bot challenges cost $0.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-server"></i></div>
+            <h3>99.5% Availability SLA</h3>
+            <p>Continuous automated monitoring across regional proxy pools with automatic failover.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+            <h3>&lt; 1 Hour Support</h3>
+            <p>Direct engineering response for API onboarding, custom field parsing, and S3 bucket configuration.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>&lt; 4 Hour Critical SLA</h3>
+            <p>Rapid remediation commitment whenever upstream marketplaces adjust anti-bot signatures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="section-title">Technical &amp; Billing FAQs</h2>
+        </div>
+        <div class="faq-stack">
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Does the eBay API extract structured Item Specifics like MPN and UPC?</span></h3>
+          <p>Yes. Every listing response parses the full Item Specifics table (Brand, Model, MPN, UPC/EAN, and compatibility metadata) as clean key-value JSON.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Can I track both active auctions and completed/sold listings?</span></h3>
+          <p>Yes. You can query active listing status, real-time bid counts, or sold-listing price benchmarks for valuation models.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>How does NodusData handle eBay rate limits and bot checks?</span></h3>
+          <p>Our infrastructure distributes requests across localized residential proxies with automated challenge handling, returning clean HTTP 200 JSON.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Do you offer zero-code S3 or Parquet delivery?</span></h3>
+          <p>Yes. We deliver scheduled snapshots directly to AWS S3, Google Cloud Storage, or custom webhook endpoints.</p>
+        </div>
+        </div>
+        <div class="related-links-grid mt-4">
+          <a class="related-link-pill" href="index.html">Shopee Scraper API (Home) <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="amazon-scraper-api.html">Amazon Scraper API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="walmart-scraper-api.html">Walmart Scraper API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="tiktok-shop-api.html">TikTok Shop API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="shopee-price-intelligence-repricing-api.html">Price Intelligence & Repricing <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-container">
+        <div class="contact-card glass-card">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="section-tag">EBAY API DESK</div>
+              <h2 class="contact-title">Get Production eBay API Keys</h2>
+              <p class="contact-text">Configure dedicated eBay REST API endpoints, sandbox keys, or historical sold-price data pipelines.</p>
+              <div class="contact-email-wrapper">
+                <span class="email-label">Official Contact</span>
+                <div class="email-display-box">
+                  <i class="fa-regular fa-envelope"></i>
+                  <!--email_off--><span class="email-text">contact@nodusdatahq.com</span><!--/email_off-->
+                </div>
+              </div>
+            </div>
+            <div class="contact-action-col text-center">
+              <h3>Instant Sandbox Key Provisioning</h3>
+              <p class="mb-4">Speak directly with our data engineering team—under 1 hour response.</p>
+              <button class="btn btn-lg btn-primary btn-glow btn-block" id="btn-open-modal">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Open eBay API Inquiry Form</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="contact-modal">
+    <div class="modal-card glass-card">
+      <button aria-label="Close modal" class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h3 class="modal-title">eBay API Credentials Inquiry</h3>
+        <p class="modal-subtitle">Configure dedicated eBay REST API keys or S3 data feeds.</p>
+      </div>
+      <form class="modal-form" id="vendor-inquiry-form">
+        <div class="form-group">
+          <label class="form-label" for="modal-name">Company / Name</label>
+          <input class="form-input" id="modal-name" name="name" placeholder="e.g. Acme Analytics" required="" type="text"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-email">Work Email</label>
+          <input class="form-input" id="modal-email" name="email" placeholder="team@company.com" required="" type="email"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-market">Target eBay Marketplace</label>
+          <select class="form-select" id="modal-market" name="market" required="">
+            <option disabled="" selected="" value="">Select Primary Market</option>
+              <option value="eBay US">eBay United States (ebay.com)</option>
+              <option value="eBay UK">eBay United Kingdom (ebay.co.uk)</option>
+              <option value="eBay DE">eBay Germany (ebay.de)</option>
+              <option value="eBay AU">eBay Australia (ebay.com.au)</option>
+              <option value="All eBay Global Sites">All eBay Global Sites</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-message">Volume &amp; Delivery Requirements</label>
+          <textarea class="form-textarea" id="modal-message" name="message" placeholder="Specify target volume and preferred delivery (REST API, S3, GCS, Webhook)..." required="" rows="3"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Submit Inquiry</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Inquiry sent to contact@nodusdatahq.com!</span>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="index.html">
+          <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+          <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+        </a>
+        <p class="footer-tagline">Enterprise-grade live product intelligence across global e-commerce marketplaces with complete PDP get_pc raw JSON coverage.</p>
+      </div>
+      <div class="footer-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; width: 100%;">
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Enterprise Solutions</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="shopee-enterprise-brand-protection.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Brand Protection &amp; Counterfeits</a></li>
+            <li><a href="shopee-map-compliance-monitoring.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">MAP Compliance Monitoring</a></li>
+            <li><a href="shopee-price-intelligence-repricing-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Price Intelligence &amp; Repricing API</a></li>
+            <li><a href="shopee-data-for-scraping-vendors-daas.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">White-Label Scraping DaaS</a></li>
+            <li><a href="shopee-market-intelligence-hedge-funds.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Alternative Data for Hedge Funds</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Regional Shopee APIs</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;">
+            <li><a href="shopee-brazil-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Brazil</a></li>
+            <li><a href="shopee-mexico-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Mexico</a></li>
+            <li><a href="shopee-argentina-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Argentina</a></li>
+            <li><a href="shopee-singapore-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Singapore</a></li>
+            <li><a href="shopee-malaysia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Malaysia</a></li>
+            <li><a href="shopee-thailand-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Thailand</a></li>
+            <li><a href="shopee-philippines-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Philippines</a></li>
+            <li><a href="shopee-vietnam-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Vietnam</a></li>
+            <li><a href="shopee-indonesia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Indonesia</a></li>
+            <li><a href="shopee-cambodia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Cambodia</a></li>
+            <li><a href="shopee-laos-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Laos</a></li>
+            <li><a href="shopee-taiwan-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Taiwan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Multi-Marketplace APIs</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="amazon-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Amazon Scraper API</a></li>
+            <li><a href="walmart-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Walmart Scraper API</a></li>
+            <li><a href="ebay-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">eBay Scraper API</a></li>
+            <li><a href="tiktok-shop-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">TikTok Shop API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Company, Docs &amp; Legal</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="docs/index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Developer Documentation</a></li>
+            <li><a href="docs/shopee-get-pc-json-schema.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">get_pc JSON Schema Guide</a></li>
+            <li><a href="docs/nodusdata-vs-bright-data-apify-oxylabs.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Scraping API Comparison</a></li>
+            <li><a href="about.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">About NodusData</a></li>
+            <li><a href="privacy.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Privacy Policy</a></li>
+            <li><a href="terms.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Terms of Service &amp; SLA</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <p class="copyright" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">© 2026 NodusData Enterprise. All rights reserved.</p>
+    </div>
+    <div class="footer-disclaimer text-center" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted);">
+      <p><i class="fa-solid fa-shield-halved text-accent"></i> <strong>Independent Data Provider Disclaimer:</strong> NodusData is an independent third-party market intelligence and web data extraction provider. All third-party platform names, trademarks, and logos belong to their respective owners and are referenced strictly for identification and formatting capabilities.</p>
+    </div>
+  </div>
 </footer>
-<script src="script.js"></script>
+  <script defer="" src="script.js"></script>
 </body>
 </html>

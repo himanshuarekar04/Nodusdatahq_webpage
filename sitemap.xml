@@ -1,148 +1,126 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Core Main Page -->
+  <!-- Core Homepage -->
   <url>
     <loc>https://nodusdatahq.com/</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://nodusdatahq.com/index.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
 
-  <!-- High-Intent Enterprise & Solution Landing Pages -->
+  <!-- Developer Documentation & Benchmarks -->
+  <url>
+    <loc>https://nodusdatahq.com/docs/index.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://nodusdatahq.com/docs/shopee-get-pc-json-schema.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://nodusdatahq.com/docs/nodusdata-vs-bright-data-apify-oxylabs.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+
+  <!-- Enterprise & Solution Landing Pages -->
   <url>
     <loc>https://nodusdatahq.com/shopee-enterprise-brand-protection.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-map-compliance-monitoring.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-price-intelligence-repricing-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-data-for-scraping-vendors-daas.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-market-intelligence-hedge-funds.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
 
   <!-- Multi-Marketplace Scraper APIs -->
   <url>
     <loc>https://nodusdatahq.com/amazon-scraper-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/walmart-scraper-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/ebay-scraper-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/tiktok-shop-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
 
   <!-- 12 Regional Shopee Market Pages -->
   <url>
     <loc>https://nodusdatahq.com/shopee-brazil-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-mexico-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-argentina-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-singapore-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-malaysia-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-thailand-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-philippines-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-vietnam-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-indonesia-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-cambodia-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-laos-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://nodusdatahq.com/shopee-taiwan-api.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+
+  <!-- Company & Legal -->
+  <url>
+    <loc>https://nodusdatahq.com/about.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://nodusdatahq.com/privacy.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://nodusdatahq.com/terms.html</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>

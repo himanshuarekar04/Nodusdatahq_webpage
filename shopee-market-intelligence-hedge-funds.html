@@ -1,307 +1,525 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Shopee Alternative Data &amp; GMV Analytics API | NodusData</title>
-<meta content="Institutional-grade Shopee alternative data &amp; GMV market intelligence feeds for hedge funds, equity research analysts, and investment firms." name="description"/>
-<meta content="Shopee alternative data feed hedge funds, Sea Limited GMV tracker Shopee, Shopee category sales analytics API, Shopee quantitative research dataset, Shopee merchant volume feed, Shopee pricing index data, NodusData" name="keywords"/>
-<meta content="index, follow, noarchive" name="robots"/>
-<!-- Canonical URL -->
-<link href="https://nodusdatahq.com/shopee-market-intelligence-hedge-funds.html" rel="canonical"/>
-<!-- OpenGraph Meta Tags -->
-<meta content="Shopee Alternative Data &amp; GMV Analytics API | NodusData" property="og:title"/>
-<meta content="Institutional-grade Shopee alternative data &amp; GMV market intelligence feeds for hedge funds, equity research analysts, and investment firms." property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="https://nodusdatahq.com/shopee-market-intelligence-hedge-funds.html" property="og:url"/>
-<!-- Favicons & Google Search Brand Icons -->
-<link href="favicon.png" rel="icon" sizes="512x512" type="image/png"/>
-<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="favicon.png" rel="shortcut icon"/>
-<link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
-<!-- JSON-LD Structured Data Suite -->
-<script type="application/ld+json">
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Shopee Alternative Data &amp; GMV Analytics API | NodusData</title>
+  <meta content="Institutional Shopee alternative datasets for Sea Limited (NYSE: SE) GMV modeling, SKU sales velocity, category pricing indexes &amp; Parquet S3 delivery." name="description"/>
+  <meta content="index, follow" name="robots"/>
+  <meta content="strict-origin-when-cross-origin" name="referrer"/>
+  <link href="https://nodusdatahq.com/shopee-market-intelligence-hedge-funds.html" rel="canonical"/>
+  <meta content="Shopee Alternative Data &amp; GMV Analytics API | NodusData" property="og:title"/>
+  <meta content="Institutional Shopee alternative datasets for Sea Limited (NYSE: SE) GMV modeling, SKU sales velocity, category pricing indexes &amp; Parquet S3 delivery." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://nodusdatahq.com/shopee-market-intelligence-hedge-funds.html" property="og:url"/>
+  <meta content="NodusData" property="og:site_name"/>
+  <meta content="https://nodusdatahq.com/og-image.png" property="og:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Shopee Alternative Data &amp; GMV Analytics API | NodusData" name="twitter:title"/>
+  <meta content="Institutional Shopee alternative datasets for Sea Limited (NYSE: SE) GMV modeling, SKU sales velocity, category pricing indexes &amp; Parquet S3 delivery." name="twitter:description"/>
+  <meta content="https://nodusdatahq.com/og-image.png" name="twitter:image"/>
+  <link href="favicon.png" rel="icon" sizes="512x512" type="image/png"/>
+  <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="favicon.ico" rel="alternate icon"/>
+  <link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+  <script type="application/ld+json">
   [
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Shopee Alternative Data & Quant Intelligence Service",
-      "provider": {
-        "@type": "Organization",
-        "name": "NodusData Enterprise"
-      },
-      "serviceType": "Financial Market Intelligence & Alternative Data Feeds",
-      "areaServed": ["Brazil", "Mexico", "Argentina", "Singapore", "Malaysia", "Thailand", "Philippines", "Vietnam", "Indonesia", "Cambodia", "Laos", "Taiwan"],
-      "description": "Clean, structured alternative data feeds tracking Shopee marketplace GMV indicators, merchant volume, and pricing trends for financial institutions."
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Shopee Alternative Data & Quantitative Market Intelligence",
+    "provider": {
+      "@type": "Organization",
+      "name": "NodusData Enterprise",
+      "url": "https://nodusdatahq.com/"
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "NodusData Quant Engine",
-      "applicationCategory": "BusinessApplication",
-      "offers": {
-        "@type": "Offer",
+    "serviceType": "Financial Alternative Data & E-Commerce GMV Analytics",
+    "areaServed": [
+      "Brazil",
+      "Mexico",
+      "Argentina",
+      "Singapore",
+      "Malaysia",
+      "Thailand",
+      "Philippines",
+      "Vietnam",
+      "Indonesia",
+      "Cambodia",
+      "Laos",
+      "Taiwan"
+    ],
+    "description": "Institutional Shopee alternative datasets for Sea Limited (NYSE: SE) GMV modeling, SKU sales velocity, category pricing indexes &amp; Parquet S3 delivery."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NodusData Quant Data Engine",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
         "price": "5.00",
         "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "5.00",
-          "priceCurrency": "USD",
-          "unitText": "1,000 successful requests"
-        }
+        "unitText": "1,000 successful requests"
       }
     }
-  ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does NodusData collect only public marketplace storefront data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All datasets are derived strictly from publicly visible Shopee product listings without private user data or MNPI."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "In what formats can institutional teams receive panel snapshots?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We deliver partitioned Apache Parquet, JSONL, or CSV directly to your AWS S3 bucket, Google Cloud Storage, or Snowflake warehouse."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you ensure consistent pricing across 12 currencies?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Payloads preserve native local currency codes alongside raw 100,000-scaled integers so quant pipelines apply exact daily FX rates without rounding loss."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can we evaluate a sample dataset before committing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Submit your target categories or markets via the inquiry form and our team will prepare a sample extract."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://nodusdatahq.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Enterprise Solutions",
+        "item": "https://nodusdatahq.com/index.html#solutions"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Alternative Data for Hedge Funds",
+        "item": "https://nodusdatahq.com/shopee-market-intelligence-hedge-funds.html"
+      }
+    ]
+  }
+]
   </script>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<link href="style.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="bg-radial-glow"></div>
-<header class="site-header" id="header">
-<div class="top-announcement-bar">
-<div class="announcement-container">
-<span class="announcement-badge"><i class="fa-solid fa-chart-pie"></i> ALTERNATIVE FINANCIAL DATA</span>
-<span class="announcement-text"><strong>Shopee GMV &amp; Category Volume Data Feeds</strong> at $5 / 1k requests!</span>
-<a class="announcement-link" href="#contact">Get Quant Dataset <i class="fa-solid fa-arrow-right"></i></a>
-</div>
-</div>
-<div class="header-container">
-<a class="logo" href="index.html">
-<div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
-<span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
-</a>
-<nav class="main-nav" id="main-nav">
-<a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
-<a class="nav-link" href="#metrics">Quant Indicators</a>
-<a class="nav-link" href="#delivery">S3 &amp; Snowflake</a>
-<a class="nav-link" href="#pricing">Pricing &amp; SLA</a>
-<a class="nav-link" href="#contact">Contact</a>
-</nav>
-<div class="header-actions">
-<button aria-label="Toggle navigation menu" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
-<a class="btn btn-primary btn-nav-contact" href="#contact">Quant Data Inquiry</a>
-</div>
-</div>
-</header>
-<main>
-<!-- HERO SECTION -->
-<section class="hero-section" id="hero">
-<div class="hero-container">
-<div class="hero-left">
-<div class="hero-badge-pill">
-<i class="fa-solid fa-landmark badge-shield-icon"></i>
-<span class="badge-text-main">Hedge Fund &amp; Equity Research Intelligence</span>
-<span class="badge-dot-sep">•</span>
-<span class="badge-text-sub">Sea Limited (NYSE: SE)</span>
-</div>
-<h1 class="hero-title">
-            Institutional-grade alternative marketplace data for Sea Limited (NYSE: SE).
-          </h1>
-<p class="hero-subheadline">
-            NodusData provides hedge funds, quantitative trading firms, and market research analysts with point-in-time **Shopee alternative datasets**. Track aggregate sales volume (`historical_sold`), merchant listing counts, category GMV indicators, and price index fluctuations across all 12 global Shopee markets.
-          </p>
-<div class="hero-cta-group">
-<a class="btn btn-lg btn-primary btn-glow" href="#contact" id="btn-open-modal-hero">
-<i class="fa-solid fa-chart-line"></i>
-<span>Request Quant Data Feed</span>
-</a>
-<a class="btn btn-lg btn-secondary" href="#metrics">
-<i class="fa-solid fa-database"></i>
-<span>Explore Quant Metrics</span>
-</a>
-</div>
-</div>
-<div class="hero-right text-center">
-<div class="glass-card p-4">
-<div class="metric-icon-wrapper mb-3" style="margin:0 auto 1rem;">
-<i class="fa-solid fa-chart-column text-accent" style="font-size:2rem;"></i>
-</div>
-<h3>Point-in-Time Data Feeds</h3>
-<p class="text-secondary">Historical and recurring daily datasets delivered clean in Parquet, CSV, or direct Snowflake/AWS S3 feeds for quantitative backtesting.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- QUANT METRICS SECTION -->
-<section class="section" id="metrics">
-<div class="section-container">
-<div class="section-header text-center">
-<div class="section-tag">MACRO MARKETPLACE METRICS</div>
-<h2 class="section-title">Quantitative Indicators Extracted</h2>
-<p class="section-subtitle">Structured attributes tailored for fundamental equity research and quantitative forecasting models.</p>
-</div>
-<div class="why-us-grid">
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-calculator"></i></div>
-<h3>GMV &amp; Sales Volume Proxies</h3>
-<p>Track SKU-level `historical_sold` and `sold` velocity over time to calculate category Gross Merchandise Value (GMV) growth rates.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-store"></i></div>
-<h3>Active Merchant Distribution</h3>
-<p>Monitor total active seller counts (`shopid`), official Mall status vs cross-border merchant ratio, and seller rating score shifts.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-basket-shopping"></i></div>
-<h3>Category Pricing Index</h3>
-<p>Calculate localized inflation rates and average selling price (ASP) changes across Electronics, Fashion, FMCG, and Beauty categories.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-earth-americas"></i></div>
-<h3>Cross-Regional GMV Breakdown</h3>
-<p>Separate GMV trends by country: Brazil, Mexico, Argentina, Singapore, Malaysia, Thailand, Philippines, Vietnam, Indonesia, Cambodia, Laos, &amp; Taiwan.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- CONTACT SECTION -->
-<section class="section contact-section" id="contact">
-<div class="section-container">
-<div class="contact-card glass-card">
-<div class="contact-grid">
-<div class="contact-info">
-<div class="section-tag">INSTITUTIONAL DATA DESK</div>
-<h2 class="contact-title">Request Alternative Data Samples</h2>
-<p class="contact-text">
-                Speak directly with our alternative data team to evaluate sample S3 datasets, historical coverage periods, and custom enterprise licensing.
-              </p>
-<div class="contact-email-wrapper">
-<span class="email-label">Official Email</span>
-<div class="email-display-box">
-<i class="fa-regular fa-envelope"></i>
-<!--email_off--><span class="email-text">contact@nodusdatahq.com</span><!--/email_off-->
-</div>
-</div>
-</div>
-<div class="contact-action-col text-center">
-<h3>Request Quant Data Trial</h3>
-<p class="mb-4">Get sample Parquet/CSV datasets for Sea Limited (Shopee) GMV modeling.</p>
-<button class="btn btn-lg btn-primary btn-glow btn-block" id="btn-open-modal">
-<i class="fa-solid fa-chart-line"></i>
-<span>Open Quant Trial Request</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-</main>
-<!-- MODAL WINDOW -->
-<div class="modal-backdrop" id="contact-modal">
-<div class="modal-card glass-card">
-<button aria-label="Close modal" class="modal-close" id="modal-close">×</button>
-<div class="modal-header">
-<h3 class="modal-title">Institutional Quant Data Trial</h3>
-<p class="modal-subtitle">Configure sample Shopee alternative datasets for your research team.</p>
-</div>
-<form class="modal-form" id="quant-inquiry-form">
-<div class="form-group">
-<label class="form-label" for="modal-name">Firm Name / Fund Name</label>
-<input class="form-input" id="modal-name" name="name" placeholder="e.g. Apex Capital Research" required="" type="text"/>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-email">Institutional Email</label>
-<input class="form-input" id="modal-email" name="email" placeholder="analyst@fund.com" required="" type="email"/>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-market">Target Shopee Region</label>
-<select class="form-select" id="modal-market" name="market" required="">
-<option disabled="" selected="" value="">Select Primary Region</option>
-<option value="All 12 Global Markets">All 12 Global Shopee Markets</option>
-<option value="Southeast Asia Region">Southeast Asia Region (SG, MY, TH, PH, VN, ID, KH, LA)</option>
-<option value="Latin America Region">Latin America Region (BR, MX, AR)</option>
-<option value="East Asia Region">East Asia Region (Taiwan)</option>
-</select>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-message">Research Objectives &amp; Historical Needs</label>
-<textarea class="form-textarea" id="modal-message" name="message" placeholder="Specify categories of interest, historical depth, and preferred delivery format (S3, Parquet, Snowflake)..." required="" rows="3"></textarea>
-</div>
-<button class="btn btn-primary btn-block" type="submit">
-<i class="fa-solid fa-paper-plane"></i>
-<span>Submit Data Request</span>
-</button>
-</form>
-</div>
-</div>
-<div class="toast" id="toast">
-<i class="fa-solid fa-circle-check text-accent"></i>
-<span id="toast-message">Inquiry sent successfully!</span>
-</div>
-<footer class="site-footer">
-<div class="footer-container">
-<div class="footer-top">
-<div class="footer-brand">
-<a class="logo" href="index.html">
-<div class="logo-icon">
-<i class="fa-solid fa-circle-nodes"></i>
-</div>
-<span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
-</a>
-<p class="footer-tagline">Enterprise-grade live product intelligence across global e-commerce marketplaces with complete PDP get_pc raw JSON coverage.</p>
-</div>
-<div class="footer-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; width: 100%;">
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Enterprise Solutions</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="shopee-enterprise-brand-protection.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Brand Protection &amp; Counterfeits</a></li>
-<li><a href="shopee-map-compliance-monitoring.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">MAP Compliance Monitoring</a></li>
-<li><a href="shopee-price-intelligence-repricing-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Price Intelligence &amp; Repricing API</a></li>
-<li><a href="shopee-data-for-scraping-vendors-daas.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">White-Label Scraping DaaS</a></li>
-<li><a href="shopee-market-intelligence-hedge-funds.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Alternative Data for Hedge Funds</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Regional Shopee APIs</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;">
-<li><a href="shopee-brazil-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Brazil</a></li>
-<li><a href="shopee-mexico-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Mexico</a></li>
-<li><a href="shopee-argentina-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Argentina</a></li>
-<li><a href="shopee-singapore-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Singapore</a></li>
-<li><a href="shopee-malaysia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Malaysia</a></li>
-<li><a href="shopee-thailand-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Thailand</a></li>
-<li><a href="shopee-philippines-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Philippines</a></li>
-<li><a href="shopee-vietnam-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Vietnam</a></li>
-<li><a href="shopee-indonesia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Indonesia</a></li>
-<li><a href="shopee-cambodia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Cambodia</a></li>
-<li><a href="shopee-laos-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Laos</a></li>
-<li><a href="shopee-taiwan-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Taiwan</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Multi-Marketplace APIs</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="amazon-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Amazon Scraper API</a></li>
-<li><a href="walmart-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Walmart Scraper API</a></li>
-<li><a href="ebay-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">eBay Scraper API</a></li>
-<li><a href="tiktok-shop-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">TikTok Shop API</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Company &amp; Legal</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Home / Data Platform</a></li>
-<li><a href="index.html#contact" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Contact Enterprise Sales</a></li>
-<li><a class="modal-trigger" data-modal="privacy" href="#privacy-modal" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Privacy Policy</a></li>
-<li><a class="modal-trigger" data-modal="terms" href="#terms-modal" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Terms of Service &amp; SLA</a></li>
-</ul>
-</div>
-</div>
-</div>
-<div class="footer-bottom" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-<p class="copyright" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">© 2026 NodusData Enterprise. All rights reserved.</p>
-</div>
-<div class="footer-disclaimer text-center" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted);">
-<p><i class="fa-solid fa-shield-halved text-accent"></i> <strong>Independent Data Provider Disclaimer:</strong> NodusData is an independent third-party market intelligence and web data extraction provider. All third-party platform names, trademarks, and logos belong to their respective owners and are referenced strictly for identification and formatting capabilities.</p>
-</div>
-</div>
+  <div class="bg-grid"></div>
+  <div class="bg-radial-glow"></div>
+  <header class="site-header" id="header">
+    <div class="top-announcement-bar">
+      <div class="announcement-container">
+        <span class="announcement-badge"><i class="fa-solid fa-chart-pie"></i> FINANCIAL ALTERNATIVE DATA</span>
+        <span class="announcement-text"><strong>Sea Limited (NYSE: SE) Shopee Alternative Data Feeds</strong> — point-in-time Parquet/S3 &amp; REST at $5 / 1k</span>
+        <a class="announcement-link" href="#contact">Get API Access <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="header-container">
+      <a class="logo" href="index.html">
+        <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+        <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#coverage">Coverage</a>
+        <a class="nav-link" href="#schema">JSON Schema</a>
+        <a class="nav-link" href="#pricing">Pricing &amp; SLA</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button aria-label="Toggle navigation menu" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        <a class="btn btn-primary btn-nav-contact" href="#contact">Request Quant Sample</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section" id="hero">
+      <div class="hero-container">
+        <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep">/</span>
+          <a href="index.html#solutions">Enterprise Solutions</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Alternative Data for Hedge Funds</span>
+        </nav>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-badge-pill">
+              <i class="fa-solid fa-chart-pie badge-shield-icon"></i>
+              <span class="badge-text-main">Institutional Alternative Data</span>
+              <span class="badge-dot-sep">•</span>
+              <span class="badge-text-sub">Sea Limited (NYSE: SE) Signals</span>
+            </div>
+            <h1 class="hero-title">Institutional-Grade Alternative Marketplace Data for Sea Limited (NYSE: SE)</h1>
+            <p class="hero-subheadline">NodusData equips hedge funds, quantitative research desks, and equity analysts with point-in-time <strong>Shopee alternative datasets</strong>. Track unit sales velocity (<code>historical_sold</code> / <code>sold</code>), category price indexes, voucher intensity, and merchant activity (<code>shop_id</code>) across all 12 Shopee markets.</p>
+            <div class="hero-cta-group">
+              <a class="btn btn-lg btn-primary btn-glow" href="#contact" id="btn-open-modal-hero">
+                <i class="fa-solid fa-key"></i>
+                <span>Request Institutional Sample</span>
+              </a>
+              <a class="btn btn-lg btn-secondary" href="#schema">
+                <i class="fa-solid fa-code"></i>
+                <span>View JSON Payload</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-right text-center">
+            <div class="glass-card p-4">
+              <div class="metric-icon-wrapper mb-3" style="margin:0 auto 1rem;">
+                <i class="fa-solid fa-chart-line text-accent" style="font-size:2.4rem;"></i>
+              </div>
+              <h2 style="font-size: 1.45rem;">Point-in-Time Parquet Delivery</h2>
+              <p class="text-secondary mt-3">Clean, schema-validated snapshots delivered directly to AWS S3, GCS, or Snowflake for quarterly GMV &amp; take-rate modeling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">QUANTITATIVE SIGNALS</div>
+          <h2 class="section-title">Macro &amp; SKU-Level Alpha From Live Storefronts</h2>
+          <p class="section-subtitle">Granular public marketplace telemetry engineered for fundamental and quantitative equity research.</p>
+        </div>
+        <div class="why-us-grid">
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-chart-area"></i></div>
+          <h3>GMV &amp; Category Velocity Proxies</h3>
+          <p>Track daily SKU price × sold deltas across high-weight electronics, beauty, and fashion panels in Indonesia, Brazil, Thailand, and Vietnam.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-percent"></i></div>
+          <h3>Promotional &amp; Subsidy Intensity</h3>
+          <p>Measure <code>product_price.discount</code>, <code>flash_sale</code> frequency, and <code>shop_vouchers</code> generosity to model Shopee take-rate and margin shifts.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-store"></i></div>
+          <h3>Merchant Health &amp; Mall Mix</h3>
+          <p>Monitor <code>is_official_shop</code> (Shopee Mall) share vs. cross-border (<code>cb_option</code>) sellers across emerging and mature markets.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-database"></i></div>
+          <h3>S3, GCS &amp; Snowflake Pipelines</h3>
+          <p>Receive UTC-timestamped Parquet or JSONL partitions with 99.8%+ schema validation accuracy.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="coverage">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">MARKET COVERAGE &amp; ROUTING</div>
+          <h2 class="section-title">High-Weight Shopee Markets for SE Equity Coverage</h2>
+          <p class="section-subtitle">Track Shopee's core revenue drivers across Southeast Asia, Taiwan, and Latin America.</p>
+        </div>
+        <div class="glass-card data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr><th>Region / Channel</th><th>Currency</th><th>Routing / Localization</th><th>Extracted Signals</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>Indonesia &amp; Thailand (ID, TH)</strong></td><td>IDR, THB</td><td>Highest SEA GMV weight</td><td>Category panel velocity &amp; Shopee Mall share</td></tr>
+            <tr><td><strong>Brazil &amp; Mexico (BR, MX)</strong></td><td>BRL, MXN</td><td>LATAM expansion tracking</td><td>Cross-border vs. domestic fulfillment mix</td></tr>
+            <tr><td><strong>Taiwan, Singapore, Malaysia, Vietnam, PH</strong></td><td>TWD, SGD, MYR, VND, PHP</td><td>High-AOV &amp; Electronics</td><td>Brand pricing power &amp; discount elasticity</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schema">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">API PAYLOAD &amp; SCHEMA</div>
+          <h2 class="section-title">Sample Request &amp; JSON Response Schema</h2>
+          <p class="section-subtitle">Clean, predictable JSON returned via REST API or delivered in bulk to S3, GCS, or Snowflake.</p>
+        </div>
+        <div class="code-block-card glass-card">
+          <h3 class="mb-3"><i class="fa-solid fa-terminal text-accent"></i> cURL Request Example</h3>
+          <pre>curl -X GET &quot;https://api.nodusdatahq.com/v1/shopee/product?market=id&amp;item_id=26544750990&amp;shop_id=440707495&quot; \
+  -H &quot;Authorization: Bearer YOUR_QUANT_API_KEY&quot; \
+  -H &quot;Accept: application/json&quot;</pre>
+          <h3 class="mt-4 mb-3"><i class="fa-solid fa-brackets-curly text-accent"></i> Sample JSON Response</h3>
+          <pre>{
+  &quot;snapshot_utc&quot;: &quot;2026-12-08T00:00:00Z&quot;,
+  &quot;market&quot;: &quot;id&quot;,
+  &quot;item_id&quot;: 26544750990,
+  &quot;shop_id&quot;: 440707495,
+  &quot;cat_id&quot;: 100013,
+  &quot;brand&quot;: &quot;Samsung&quot;,
+  &quot;currency&quot;: &quot;IDR&quot;,
+  &quot;price_normalized&quot;: 2499000,
+  &quot;discount_pct&quot;: 14,
+  &quot;historical_sold_display&quot;: &quot;1.2k&quot;,
+  &quot;rating_star&quot;: 4.9,
+  &quot;is_official_shop&quot;: true,
+  &quot;cb_option&quot;: 0
+}</pre>
+        </div>
+        <div class="glass-card data-table-wrapper mt-4">
+          <h3 class="mb-3">Key Extracted Fields</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>cat_id / brand_id</code></td><td>Integer</td><td>Standardized category and brand taxonomy identifiers</td></tr>
+            <tr><td><code>price / price_before_discount</code></td><td>Integer</td><td>Scaled pricing (÷ 100,000) for inflation &amp; ASP indexing</td></tr>
+            <tr><td><code>historical_sold_display / sold</code></td><td>String / Integer</td><td>Unit volume proxy for SKU &amp; brand velocity panels</td></tr>
+            <tr><td><code>is_official_shop / cb_option</code></td><td>Boolean / Int</td><td>Tracks Mall penetration and cross-border mix shifts</td></tr>
+            <tr><td><code>shop_vouchers[]</code></td><td>Array[Object]</td><td>Promotional subsidy depth across merchants</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">TRANSPARENT PRICING &amp; SLA</div>
+          <h2 class="section-title">Success-Only Billing &amp; Guaranteed Uptime</h2>
+          <p class="section-subtitle">Panel feeds and REST queries are billed transparently at $5.00 per 1,000 successful HTTP 200 records per market, with custom institutional S3/Parquet delivery.</p>
+        </div>
+        <div class="why-us-grid">
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-tag"></i></div>
+            <h3>$5 / 1,000 Requests</h3>
+            <p>Pay strictly for HTTP 200 validated JSON responses. Blocked retries and anti-bot challenges cost $0.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-server"></i></div>
+            <h3>99.5% Availability SLA</h3>
+            <p>Continuous automated monitoring across regional proxy pools with automatic failover.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+            <h3>&lt; 1 Hour Support</h3>
+            <p>Direct engineering response for API onboarding, custom field parsing, and S3 bucket configuration.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>&lt; 4 Hour Critical SLA</h3>
+            <p>Rapid remediation commitment whenever upstream marketplaces adjust anti-bot signatures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="section-title">Technical &amp; Billing FAQs</h2>
+        </div>
+        <div class="faq-stack">
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Does NodusData collect only public marketplace storefront data?</span></h3>
+          <p>Yes. All datasets are derived strictly from publicly visible Shopee product listings without private user data or MNPI.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>In what formats can institutional teams receive panel snapshots?</span></h3>
+          <p>We deliver partitioned Apache Parquet, JSONL, or CSV directly to your AWS S3 bucket, Google Cloud Storage, or Snowflake warehouse.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>How do you ensure consistent pricing across 12 currencies?</span></h3>
+          <p>Payloads preserve native local currency codes alongside raw 100,000-scaled integers so quant pipelines apply exact daily FX rates without rounding loss.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Can we evaluate a sample dataset before committing?</span></h3>
+          <p>Yes. Submit your target categories or markets via the inquiry form and our team will prepare a sample extract.</p>
+        </div>
+        </div>
+        <div class="related-links-grid mt-4">
+          <a class="related-link-pill" href="docs/shopee-get-pc-json-schema.html">get_pc JSON Schema Guide <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="shopee-indonesia-api.html">Shopee Indonesia API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="shopee-brazil-api.html">Shopee Brazil API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="tiktok-shop-api.html">TikTok Shop API <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-container">
+        <div class="contact-card glass-card">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="section-tag">INSTITUTIONAL DATA DESK</div>
+              <h2 class="contact-title">Request an Institutional Sample Panel</h2>
+              <p class="contact-text">Connect with our data engineering desk to scope category panels, historical snapshot cadences, and Parquet schemas.</p>
+              <div class="contact-email-wrapper">
+                <span class="email-label">Official Contact</span>
+                <div class="email-display-box">
+                  <i class="fa-regular fa-envelope"></i>
+                  <!--email_off--><span class="email-text">contact@nodusdatahq.com</span><!--/email_off-->
+                </div>
+              </div>
+            </div>
+            <div class="contact-action-col text-center">
+              <h3>Instant Sandbox Key Provisioning</h3>
+              <p class="mb-4">Speak directly with our data engineering team—under 1 hour response.</p>
+              <button class="btn btn-lg btn-primary btn-glow btn-block" id="btn-open-modal">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Open Institutional Inquiry Form</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="contact-modal">
+    <div class="modal-card glass-card">
+      <button aria-label="Close modal" class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h3 class="modal-title">Institutional Alternative Data Inquiry</h3>
+        <p class="modal-subtitle">Scope Shopee category panels, Parquet schemas & S3 sync schedules.</p>
+      </div>
+      <form class="modal-form" id="quant-inquiry-form">
+        <div class="form-group">
+          <label class="form-label" for="modal-name">Company / Name</label>
+          <input class="form-input" id="modal-name" name="name" placeholder="e.g. Acme Analytics" required="" type="text"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-email">Work Email</label>
+          <input class="form-input" id="modal-email" name="email" placeholder="team@company.com" required="" type="email"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-market">Target Shopee Regions</label>
+          <select class="form-select" id="modal-market" name="market" required="">
+            <option disabled="" selected="" value="">Select Primary Market</option>
+              <option value="All 12 Global Markets">All 12 Global Shopee Markets</option>
+              <option value="Southeast Asia Core">Indonesia, Thailand, Vietnam, Philippines, Malaysia, Singapore</option>
+              <option value="Latin America">Brazil, Mexico, Argentina</option>
+              <option value="East Asia">Taiwan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-message">Volume &amp; Delivery Requirements</label>
+          <textarea class="form-textarea" id="modal-message" name="message" placeholder="Specify target volume and preferred delivery (REST API, S3, GCS, Webhook)..." required="" rows="3"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Submit Inquiry</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Inquiry sent to contact@nodusdatahq.com!</span>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="index.html">
+          <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+          <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+        </a>
+        <p class="footer-tagline">Enterprise-grade live product intelligence across global e-commerce marketplaces with complete PDP get_pc raw JSON coverage.</p>
+      </div>
+      <div class="footer-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; width: 100%;">
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Enterprise Solutions</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="shopee-enterprise-brand-protection.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Brand Protection &amp; Counterfeits</a></li>
+            <li><a href="shopee-map-compliance-monitoring.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">MAP Compliance Monitoring</a></li>
+            <li><a href="shopee-price-intelligence-repricing-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Price Intelligence &amp; Repricing API</a></li>
+            <li><a href="shopee-data-for-scraping-vendors-daas.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">White-Label Scraping DaaS</a></li>
+            <li><a href="shopee-market-intelligence-hedge-funds.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Alternative Data for Hedge Funds</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Regional Shopee APIs</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;">
+            <li><a href="shopee-brazil-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Brazil</a></li>
+            <li><a href="shopee-mexico-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Mexico</a></li>
+            <li><a href="shopee-argentina-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Argentina</a></li>
+            <li><a href="shopee-singapore-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Singapore</a></li>
+            <li><a href="shopee-malaysia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Malaysia</a></li>
+            <li><a href="shopee-thailand-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Thailand</a></li>
+            <li><a href="shopee-philippines-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Philippines</a></li>
+            <li><a href="shopee-vietnam-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Vietnam</a></li>
+            <li><a href="shopee-indonesia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Indonesia</a></li>
+            <li><a href="shopee-cambodia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Cambodia</a></li>
+            <li><a href="shopee-laos-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Laos</a></li>
+            <li><a href="shopee-taiwan-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Taiwan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Multi-Marketplace APIs</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="amazon-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Amazon Scraper API</a></li>
+            <li><a href="walmart-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Walmart Scraper API</a></li>
+            <li><a href="ebay-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">eBay Scraper API</a></li>
+            <li><a href="tiktok-shop-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">TikTok Shop API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Company, Docs &amp; Legal</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="docs/index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Developer Documentation</a></li>
+            <li><a href="docs/shopee-get-pc-json-schema.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">get_pc JSON Schema Guide</a></li>
+            <li><a href="docs/nodusdata-vs-bright-data-apify-oxylabs.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Scraping API Comparison</a></li>
+            <li><a href="about.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">About NodusData</a></li>
+            <li><a href="privacy.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Privacy Policy</a></li>
+            <li><a href="terms.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Terms of Service &amp; SLA</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <p class="copyright" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">© 2026 NodusData Enterprise. All rights reserved.</p>
+    </div>
+    <div class="footer-disclaimer text-center" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted);">
+      <p><i class="fa-solid fa-shield-halved text-accent"></i> <strong>Independent Data Provider Disclaimer:</strong> NodusData is an independent third-party market intelligence and web data extraction provider. All third-party platform names, trademarks, and logos belong to their respective owners and are referenced strictly for identification and formatting capabilities.</p>
+    </div>
+  </div>
 </footer>
-<script src="script.js"></script>
+  <script defer="" src="script.js"></script>
 </body>
 </html>

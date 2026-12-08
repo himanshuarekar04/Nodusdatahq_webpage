@@ -1,5 +1,5 @@
 /**
- * Shopee Real-Time Product Data Landing Page Scripts
+ * NodusData Landing & Documentation Scripts
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -13,31 +13,58 @@ document.addEventListener('DOMContentLoaded', () => {
   initRawJsonDisplay();
 });
 
-/* Render Full Unaltered PDP get_pc Raw JSON Sample from sample.json */
-async function initRawJsonDisplay() {
+/* Lazy-load & Render Full Unaltered PDP get_pc Raw JSON Sample */
+function initRawJsonDisplay() {
   const rawCodeElem = document.getElementById('raw-json-code');
   if (!rawCodeElem) return;
 
-  try {
-    const response = await fetch('sample.json');
-    if (response.ok) {
-      const jsonObj = await response.json();
-      rawCodeElem.innerHTML = syntaxHighlightJson(jsonObj);
+  let loaded = false;
+  const loadSample = async () => {
+    if (loaded) return;
+    loaded = true;
+
+    try {
+      const response = await fetch('sample.json');
+      if (response.ok) {
+        const jsonObj = await response.json();
+        rawCodeElem.innerHTML = syntaxHighlightJson(jsonObj);
+        return;
+      }
+    } catch (err) {
+      // Fall back to data-sample.js when opened via file:// or restricted origin
+    }
+
+    if (window.FULL_PDP_GET_PC_SAMPLE) {
+      rawCodeElem.innerHTML = syntaxHighlightJson(window.FULL_PDP_GET_PC_SAMPLE);
       return;
     }
-  } catch (err) {
-    console.warn('Direct fetch of sample.json failed, falling back to window.FULL_PDP_GET_PC_SAMPLE:', err);
-  }
 
-  // Fallback to pre-bundled data-sample.js
-  if (window.FULL_PDP_GET_PC_SAMPLE) {
-    rawCodeElem.innerHTML = syntaxHighlightJson(window.FULL_PDP_GET_PC_SAMPLE);
+    const fallbackScript = document.createElement('script');
+    fallbackScript.src = 'data-sample.js';
+    fallbackScript.onload = () => {
+      if (window.FULL_PDP_GET_PC_SAMPLE) {
+        rawCodeElem.innerHTML = syntaxHighlightJson(window.FULL_PDP_GET_PC_SAMPLE);
+      }
+    };
+    document.body.appendChild(fallbackScript);
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        loadSample();
+      }
+    }, { rootMargin: '400px 0px' });
+    observer.observe(rawCodeElem);
+  } else {
+    loadSample();
   }
 }
 
 function syntaxHighlightJson(jsonObj) {
   let jsonStr = JSON.stringify(jsonObj, null, 2);
-  
+
   // Collapse numeric/ID arrays into single lines to save vertical space
   jsonStr = jsonStr.replace(/\[\s*([\d,\s\n]+?)\s*\]/g, (m, g1) => {
     const compact = g1.replace(/\s+/g, ' ').trim();
@@ -51,14 +78,8 @@ function syntaxHighlightJson(jsonObj) {
   return escaped.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, (match) => {
     let cls = 'num';
     if (/^"/.test(match)) {
-      if (/:$/.test(match)) {
-        cls = 'key';
-      } else {
-        cls = 'str';
-      }
-    } else if (/true|false/.test(match)) {
-      cls = 'bool';
-    } else if (/null/.test(match)) {
+      cls = /:$/.test(match) ? 'key' : 'str';
+    } else if (/true|false|null/.test(match)) {
       cls = 'bool';
     }
     return `<span class="${cls}">${match}</span>`;
@@ -74,14 +95,11 @@ function initMobileMenu() {
     toggleBtn.addEventListener('click', () => {
       mainNav.classList.toggle('active');
       const icon = toggleBtn.querySelector('i');
-      if (mainNav.classList.contains('active')) {
-        icon.className = 'fa-solid fa-xmark';
-      } else {
-        icon.className = 'fa-solid fa-bars';
+      if (icon) {
+        icon.className = mainNav.classList.contains('active') ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
       }
     });
 
-    // Close menu when clicking nav links
     const navLinks = mainNav.querySelectorAll('.nav-link');
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
@@ -102,17 +120,11 @@ function initTabSystem() {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-target');
 
-      // Update button active states
       tabBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      // Update content active states
       tabContents.forEach(content => {
-        if (content.id === targetId) {
-          content.classList.add('active');
-        } else {
-          content.classList.remove('active');
-        }
+        content.classList.toggle('active', content.id === targetId);
       });
     });
   });
@@ -130,7 +142,6 @@ function initCopyEmail() {
         await navigator.clipboard.writeText(textToCopy);
         showToast(`Copied ${textToCopy} to clipboard!`);
       } catch (err) {
-        // Fallback for older browsers
         const textarea = document.createElement('textarea');
         textarea.value = textToCopy;
         document.body.appendChild(textarea);
@@ -144,17 +155,18 @@ function initCopyEmail() {
 }
 
 /* Toast Notification Utility */
-function showToast(message) {
+function showToast(message, isError = false) {
   const toast = document.getElementById('toast');
   const toastMsg = document.getElementById('toast-message');
 
   if (toast && toastMsg) {
     toastMsg.innerText = message;
+    toast.classList.toggle('toast-error', Boolean(isError));
     toast.classList.add('show');
 
     setTimeout(() => {
       toast.classList.remove('show');
-    }, 3500);
+    }, 4000);
   }
 }
 
@@ -164,12 +176,15 @@ function initModals() {
   const contactModal = document.getElementById('contact-modal');
   const closeModalBtn = document.getElementById('modal-close');
 
-  openModalBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (contactModal) contactModal.classList.add('active');
+  // Only hijack anchor clicks when a #contact-modal actually exists on the current page
+  if (contactModal) {
+    openModalBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        contactModal.classList.add('active');
+      });
     });
-  });
+  }
 
   if (closeModalBtn && contactModal) {
     closeModalBtn.addEventListener('click', () => {
@@ -177,20 +192,19 @@ function initModals() {
     });
   }
 
-  // Legal Modals (Privacy & Terms)
+  // Legal Modals (Privacy & Terms) - only intercept if modal exists on current page
   const modalTriggers = document.querySelectorAll('.modal-trigger');
   modalTriggers.forEach(trigger => {
-    trigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      const modalType = trigger.getAttribute('data-modal');
-      const targetModal = document.getElementById(`${modalType}-modal`);
-      if (targetModal) {
+    const modalType = trigger.getAttribute('data-modal');
+    const targetModal = document.getElementById(`${modalType}-modal`);
+    if (targetModal) {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
         targetModal.classList.add('active');
-      }
-    });
+      });
+    }
   });
 
-  // Close modals when clicking backdrop or close buttons
   const closeBtns = document.querySelectorAll('[data-close]');
   closeBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -217,7 +231,7 @@ function initFormSubmit() {
   forms.forEach(form => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
@@ -226,7 +240,7 @@ function initFormSubmit() {
       }
 
       const formData = new FormData(form);
-      formData.append('_subject', '🚀 New Lead Inquiry - NodusData Website');
+      formData.append('_subject', 'New Lead Inquiry - NodusData Website');
       formData.append('_template', 'table');
       formData.append('_captcha', 'false');
 
@@ -240,22 +254,16 @@ function initFormSubmit() {
         });
         const result = await response.json();
 
-        if (result.success === 'true' || result.success === true) {
+        if (response.ok && (result.success === 'true' || result.success === true)) {
           const contactModal = document.getElementById('contact-modal');
           if (contactModal) contactModal.classList.remove('active');
           showToast('Thank you! Your inquiry has been sent to contact@nodusdatahq.com.');
           form.reset();
         } else {
-          const contactModal = document.getElementById('contact-modal');
-          if (contactModal) contactModal.classList.remove('active');
-          showToast('Thank you! Your inquiry has been sent to contact@nodusdatahq.com.');
-          form.reset();
+          showToast('Unable to submit form right now. Please email contact@nodusdatahq.com directly.', true);
         }
       } catch (err) {
-        const contactModal = document.getElementById('contact-modal');
-        if (contactModal) contactModal.classList.remove('active');
-        showToast('Thank you! Your inquiry has been sent to contact@nodusdatahq.com.');
-        form.reset();
+        showToast('Network error submitting form. Please email contact@nodusdatahq.com directly.', true);
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -268,12 +276,10 @@ function initFormSubmit() {
 
 /* Hero Data Stream Ticker Animation */
 function initHeroDataTicker() {
-  // Target live stream table rows (.stream-table tbody tr)
   const rows = document.querySelectorAll('.stream-table tbody tr');
   if (rows.length === 0) return;
 
   let currentIndex = 0;
-  // Highlight the first row immediately
   rows[0].classList.add('active');
   setInterval(() => {
     rows.forEach(r => r.classList.remove('active'));
@@ -286,7 +292,7 @@ function initHeroDataTicker() {
 function initScrollHeader() {
   const header = document.getElementById('header');
   if (!header) return;
-  
+
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (!ticking) {

@@ -1,307 +1,529 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Shopee Brand Protection &amp; Counterfeit API | NodusData</title>
-<meta content="Automated Shopee counterfeit detection &amp; brand protection API. Monitor trademark infringements, unauthorized sellers, and fake listings 24/7." name="description"/>
-<meta content="Shopee enterprise brand protection, Shopee enterprise product data API, Shopee MAP compliance Samsung Motorola, Shopee unauthorized seller intelligence, Enterprise e-commerce data pipeline, NodusData" name="keywords"/>
-<meta content="index, follow, noarchive" name="robots"/>
-<!-- Canonical URL -->
-<link href="https://nodusdatahq.com/shopee-enterprise-brand-protection.html" rel="canonical"/>
-<!-- OpenGraph Meta Tags -->
-<meta content="Shopee Brand Protection &amp; Counterfeit API | NodusData" property="og:title"/>
-<meta content="Automated Shopee counterfeit detection &amp; brand protection API. Monitor trademark infringements, unauthorized sellers, and fake listings 24/7." property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="https://nodusdatahq.com/shopee-enterprise-brand-protection.html" property="og:url"/>
-<!-- Favicons & Google Search Brand Icons -->
-<link href="favicon.png" rel="icon" sizes="512x512" type="image/png"/>
-<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="favicon.png" rel="shortcut icon"/>
-<link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
-<!-- JSON-LD Structured Data Suite -->
-<script type="application/ld+json">
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Shopee Brand Protection &amp; Counterfeit API | NodusData</title>
+  <meta content="Enterprise Shopee data feeds for global consumer electronics, apparel &amp; FMCG brands. Detect counterfeit listings, gray-market leaks &amp; rogue resellers across 12 markets." name="description"/>
+  <meta content="index, follow" name="robots"/>
+  <meta content="strict-origin-when-cross-origin" name="referrer"/>
+  <link href="https://nodusdatahq.com/shopee-enterprise-brand-protection.html" rel="canonical"/>
+  <meta content="Shopee Brand Protection &amp; Counterfeit API | NodusData" property="og:title"/>
+  <meta content="Enterprise Shopee data feeds for global consumer electronics, apparel &amp; FMCG brands. Detect counterfeit listings, gray-market leaks &amp; rogue resellers across 12 markets." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://nodusdatahq.com/shopee-enterprise-brand-protection.html" property="og:url"/>
+  <meta content="NodusData" property="og:site_name"/>
+  <meta content="https://nodusdatahq.com/og-image.png" property="og:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Shopee Brand Protection &amp; Counterfeit API | NodusData" name="twitter:title"/>
+  <meta content="Enterprise Shopee data feeds for global consumer electronics, apparel &amp; FMCG brands. Detect counterfeit listings, gray-market leaks &amp; rogue resellers across 12 markets." name="twitter:description"/>
+  <meta content="https://nodusdatahq.com/og-image.png" name="twitter:image"/>
+  <link href="favicon.png" rel="icon" sizes="512x512" type="image/png"/>
+  <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="favicon.ico" rel="alternate icon"/>
+  <link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+  <script type="application/ld+json">
   [
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Enterprise Shopee Brand Protection & Data Pipeline Service",
-      "provider": {
-        "@type": "Organization",
-        "name": "NodusData Enterprise"
-      },
-      "serviceType": "Enterprise E-Commerce Market Intelligence & Brand Enforcement Pipeline",
-      "areaServed": ["Brazil", "Mexico", "Argentina", "Singapore", "Malaysia", "Thailand", "Philippines", "Vietnam", "Indonesia", "Cambodia", "Laos", "Taiwan"],
-      "description": "SOC 2 Type II aligned, GDPR compliant, enterprise-grade Shopee data feeds for global consumer electronics, appliance, and retail brands."
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Enterprise Shopee Brand Protection & Counterfeit Data Feeds",
+    "provider": {
+      "@type": "Organization",
+      "name": "NodusData Enterprise",
+      "url": "https://nodusdatahq.com/"
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "NodusData Enterprise Engine",
-      "applicationCategory": "BusinessApplication",
-      "offers": {
-        "@type": "Offer",
+    "serviceType": "Enterprise Brand Protection & Marketplace Intelligence",
+    "areaServed": [
+      "Brazil",
+      "Mexico",
+      "Argentina",
+      "Singapore",
+      "Malaysia",
+      "Thailand",
+      "Philippines",
+      "Vietnam",
+      "Indonesia",
+      "Cambodia",
+      "Laos",
+      "Taiwan"
+    ],
+    "description": "Enterprise Shopee data feeds for global consumer electronics, apparel &amp; FMCG brands. Detect counterfeit listings, gray-market leaks &amp; rogue resellers across 12 markets."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NodusData Enterprise Brand Shield",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
         "price": "5.00",
         "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "5.00",
-          "priceCurrency": "USD",
-          "unitText": "1,000 requests"
-        }
+        "unitText": "1,000 successful requests"
       }
     }
-  ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does NodusData distinguish authorized distributors from rogue sellers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each payload includes shop_id, account.username, is_official_shop, is_shopee_verified, and cb_option so your compliance rules can match against your authorized reseller list."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can we detect hidden coupon discounts used to hide counterfeit or grey-market pricing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We extract shop_vouchers[] and promotion_info in addition to headline prices so you see the true effective checkout price."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is historical evidence delivered for legal takedowns?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hourly or daily snapshots can be archived directly to your AWS S3 or Google Cloud Storage bucket in Parquet or raw JSON with UTC timestamps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you only monitor public marketplace listings?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. NodusData collects strictly public commercial listing metadata without accessing private consumer accounts."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://nodusdatahq.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Enterprise Solutions",
+        "item": "https://nodusdatahq.com/index.html#solutions"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Enterprise Brand Protection",
+        "item": "https://nodusdatahq.com/shopee-enterprise-brand-protection.html"
+      }
+    ]
+  }
+]
   </script>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<link href="style.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="bg-radial-glow"></div>
-<header class="site-header" id="header">
-<div class="top-announcement-bar">
-<div class="announcement-container">
-<span class="announcement-badge"><i class="fa-solid fa-building-shield"></i> GLOBAL ENTERPRISE SOLUTIONS</span>
-<span class="announcement-text"><strong>SOC 2 &amp; GDPR Aligned Enterprise Shopee Feeds</strong> • Custom MSA &amp; Security Compliance</span>
-<a class="announcement-link" href="#contact">Enterprise Inquiry <i class="fa-solid fa-arrow-right"></i></a>
-</div>
-</div>
-<div class="header-container">
-<a class="logo" href="index.html">
-<div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
-<span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
-</a>
-<nav class="main-nav" id="main-nav">
-<a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
-<a class="nav-link" href="#compliance">Security &amp; Trust</a>
-<a class="nav-link" href="#delivery">Cloud Integration</a>
-<a class="nav-link" href="#pricing">Pricing &amp; SLA</a>
-<a class="nav-link" href="#contact">Enterprise Contact</a>
-</nav>
-<div class="header-actions">
-<button aria-label="Toggle navigation menu" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
-<a class="btn btn-primary btn-nav-contact" href="#contact">Schedule Brand Demo</a>
-</div>
-</div>
-</header>
-<main>
-<!-- HERO SECTION -->
-<section class="hero-section" id="hero">
-<div class="hero-container">
-<div class="hero-left">
-<div class="hero-badge-pill">
-<i class="fa-solid fa-building-user badge-shield-icon"></i>
-<span class="badge-text-main">Enterprise Brand Protection &amp; Data Feeds</span>
-<span class="badge-dot-sep">•</span>
-<span class="badge-text-sub">Global Brands</span>
-</div>
-<h1 class="hero-title">
-            Enterprise Shopee data feeds for global consumer electronics &amp; retail leaders.
-          </h1>
-<p class="hero-subheadline">
-            NodusData provides global brand leaders—across consumer electronics, mobile devices, appliances, and retail—with **SOC 2 and GDPR-aligned Shopee marketplace intelligence**. Protect authorized reseller margins, detect unauthorized grey-market sellers, and enforce MAP compliance across all 12 Shopee global markets.
-          </p>
-<div class="hero-cta-group">
-<a class="btn btn-lg btn-primary btn-glow" href="#contact" id="btn-open-modal-hero">
-<i class="fa-solid fa-shield-halved"></i>
-<span>Schedule Enterprise Demo</span>
-</a>
-<a class="btn btn-lg btn-secondary" href="#compliance">
-<i class="fa-solid fa-lock"></i>
-<span>Security &amp; Compliance</span>
-</a>
-</div>
-</div>
-<div class="hero-right text-center">
-<div class="glass-card p-4">
-<div class="metric-icon-wrapper mb-3" style="margin:0 auto 1rem;">
-<i class="fa-solid fa-certificate text-accent" style="font-size:2rem;"></i>
-</div>
-<h3>Enterprise Procurement Ready</h3>
-<p class="text-secondary">Custom Master Services Agreements (MSA), dedicated security reviews, mutual NDAs, &amp; 99.9% availability SLA contracts.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- TRUST & SECURITY COMPLIANCE SECTION -->
-<section class="section" id="compliance">
-<div class="section-container">
-<div class="section-header text-center">
-<div class="section-tag">ENTERPRISE TRUST &amp; SECURITY</div>
-<h2 class="section-title">Built for Corporate Security &amp; Legal Review</h2>
-<p class="section-subtitle">We satisfy the strict vendor procurement requirements of Fortune 500 corporate legal &amp; IT security teams.</p>
-</div>
-<div class="why-us-grid">
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-shield-cat"></i></div>
-<h3>100% PII-Free Public Extraction</h3>
-<p>Our pipelines extract solely publicly displayed marketplace metadata (prices, seller IDs, ratings, stock). We never extract or store private customer or user PII.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-file-contract"></i></div>
-<h3>Custom MSA &amp; Mutual NDA</h3>
-<p>We support standard corporate procurement workflows, vendor risk assessment questionnaires, custom MSAs, and mutual non-disclosure agreements.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-cloud-lock"></i></div>
-<h3>Direct Enterprise Cloud Pipelines</h3>
-<p>Stream structured Parquet, CSV, or JSON datasets directly into your private AWS S3 bucket, Google Cloud Storage, Azure Blob, or Snowflake warehouse.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-headset"></i></div>
-<h3>Dedicated Account Director &amp; Priority SLA</h3>
-<p>Every enterprise partner receives a dedicated technical account director, 24/7 critical incident response, and SLA backed by uptime guarantees.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- CONTACT SECTION -->
-<section class="section contact-section" id="contact">
-<div class="section-container">
-<div class="contact-card glass-card">
-<div class="contact-grid">
-<div class="contact-info">
-<div class="section-tag">ENTERPRISE SOLUTIONS DESK</div>
-<h2 class="contact-title">Connect with Enterprise Procurement</h2>
-<p class="contact-text">
-                Request a custom brand protection audit, schedule a live security review, or request sample datasets for your global product catalog.
-              </p>
-<div class="contact-email-wrapper">
-<span class="email-label">Official Email</span>
-<div class="email-display-box">
-<i class="fa-regular fa-envelope"></i>
-<!--email_off--><span class="email-text">contact@nodusdatahq.com</span><!--/email_off-->
-</div>
-</div>
-</div>
-<div class="contact-action-col text-center">
-<h3>Schedule Brand Protection Audit</h3>
-<p class="mb-4">Get a customized MAP violation report for your brand across Shopee markets.</p>
-<button class="btn btn-lg btn-primary btn-glow btn-block" id="btn-open-modal">
-<i class="fa-solid fa-building-user"></i>
-<span>Open Enterprise Inquiry</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-</main>
-<!-- MODAL WINDOW -->
-<div class="modal-backdrop" id="contact-modal">
-<div class="modal-card glass-card">
-<button aria-label="Close modal" class="modal-close" id="modal-close">×</button>
-<div class="modal-header">
-<h3 class="modal-title">Enterprise Brand Solutions Inquiry</h3>
-<p class="modal-subtitle">Configure enterprise Shopee data pipelines for your brand catalog.</p>
-</div>
-<form class="modal-form" id="enterprise-inquiry-form">
-<div class="form-group">
-<label class="form-label" for="modal-name">Full Name / Enterprise Company</label>
-<input class="form-input" id="modal-name" name="name" placeholder="e.g. Samsung Electronics / Brand Security" required="" type="text"/>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-email">Corporate Email</label>
-<input class="form-input" id="modal-email" name="email" placeholder="brand.protection@company.com" required="" type="email"/>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-market">Target Shopee Region</label>
-<select class="form-select" id="modal-market" name="market" required="">
-<option disabled="" selected="" value="">Select Primary Region</option>
-<option value="All 12 Global Markets">All 12 Global Shopee Markets</option>
-<option value="Southeast Asia Region">Southeast Asia Region (SG, MY, TH, PH, VN, ID, KH, LA)</option>
-<option value="Latin America Region">Latin America Region (BR, MX, AR)</option>
-<option value="East Asia Region">East Asia Region (Taiwan)</option>
-</select>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-message">Brand &amp; Procurement Requirements</label>
-<textarea class="form-textarea" id="modal-message" name="message" placeholder="Specify your SKU count, target brand names, and cloud delivery preferences..." required="" rows="3"></textarea>
-</div>
-<button class="btn btn-primary btn-block" type="submit">
-<i class="fa-solid fa-paper-plane"></i>
-<span>Submit Enterprise Inquiry</span>
-</button>
-</form>
-</div>
-</div>
-<div class="toast" id="toast">
-<i class="fa-solid fa-circle-check text-accent"></i>
-<span id="toast-message">Inquiry sent successfully!</span>
-</div>
-<footer class="site-footer">
-<div class="footer-container">
-<div class="footer-top">
-<div class="footer-brand">
-<a class="logo" href="index.html">
-<div class="logo-icon">
-<i class="fa-solid fa-circle-nodes"></i>
-</div>
-<span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
-</a>
-<p class="footer-tagline">Enterprise-grade live product intelligence across global e-commerce marketplaces with complete PDP get_pc raw JSON coverage.</p>
-</div>
-<div class="footer-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; width: 100%;">
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Enterprise Solutions</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="shopee-enterprise-brand-protection.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Brand Protection &amp; Counterfeits</a></li>
-<li><a href="shopee-map-compliance-monitoring.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">MAP Compliance Monitoring</a></li>
-<li><a href="shopee-price-intelligence-repricing-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Price Intelligence &amp; Repricing API</a></li>
-<li><a href="shopee-data-for-scraping-vendors-daas.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">White-Label Scraping DaaS</a></li>
-<li><a href="shopee-market-intelligence-hedge-funds.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Alternative Data for Hedge Funds</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Regional Shopee APIs</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;">
-<li><a href="shopee-brazil-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Brazil</a></li>
-<li><a href="shopee-mexico-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Mexico</a></li>
-<li><a href="shopee-argentina-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Argentina</a></li>
-<li><a href="shopee-singapore-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Singapore</a></li>
-<li><a href="shopee-malaysia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Malaysia</a></li>
-<li><a href="shopee-thailand-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Thailand</a></li>
-<li><a href="shopee-philippines-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Philippines</a></li>
-<li><a href="shopee-vietnam-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Vietnam</a></li>
-<li><a href="shopee-indonesia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Indonesia</a></li>
-<li><a href="shopee-cambodia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Cambodia</a></li>
-<li><a href="shopee-laos-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Laos</a></li>
-<li><a href="shopee-taiwan-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Taiwan</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Multi-Marketplace APIs</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="amazon-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Amazon Scraper API</a></li>
-<li><a href="walmart-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Walmart Scraper API</a></li>
-<li><a href="ebay-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">eBay Scraper API</a></li>
-<li><a href="tiktok-shop-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">TikTok Shop API</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Company &amp; Legal</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Home / Data Platform</a></li>
-<li><a href="index.html#contact" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Contact Enterprise Sales</a></li>
-<li><a class="modal-trigger" data-modal="privacy" href="#privacy-modal" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Privacy Policy</a></li>
-<li><a class="modal-trigger" data-modal="terms" href="#terms-modal" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Terms of Service &amp; SLA</a></li>
-</ul>
-</div>
-</div>
-</div>
-<div class="footer-bottom" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-<p class="copyright" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">© 2026 NodusData Enterprise. All rights reserved.</p>
-</div>
-<div class="footer-disclaimer text-center" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted);">
-<p><i class="fa-solid fa-shield-halved text-accent"></i> <strong>Independent Data Provider Disclaimer:</strong> NodusData is an independent third-party market intelligence and web data extraction provider. All third-party platform names, trademarks, and logos belong to their respective owners and are referenced strictly for identification and formatting capabilities.</p>
-</div>
-</div>
+  <div class="bg-grid"></div>
+  <div class="bg-radial-glow"></div>
+  <header class="site-header" id="header">
+    <div class="top-announcement-bar">
+      <div class="announcement-container">
+        <span class="announcement-badge"><i class="fa-solid fa-copyright"></i> ENTERPRISE BRAND PROTECTION</span>
+        <span class="announcement-text"><strong>Shopee Brand Protection &amp; Counterfeit Detection Feeds</strong> across 12 global markets at $5 / 1k requests</span>
+        <a class="announcement-link" href="#contact">Get API Access <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="header-container">
+      <a class="logo" href="index.html">
+        <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+        <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#coverage">Coverage</a>
+        <a class="nav-link" href="#schema">JSON Schema</a>
+        <a class="nav-link" href="#pricing">Pricing &amp; SLA</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button aria-label="Toggle navigation menu" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        <a class="btn btn-primary btn-nav-contact" href="#contact">Request Enterprise Trial</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section" id="hero">
+      <div class="hero-container">
+        <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep">/</span>
+          <a href="index.html#solutions">Enterprise Solutions</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Enterprise Brand Protection</span>
+        </nav>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-badge-pill">
+              <i class="fa-solid fa-copyright badge-shield-icon"></i>
+              <span class="badge-text-main">Enterprise Brand Intelligence</span>
+              <span class="badge-dot-sep">•</span>
+              <span class="badge-text-sub">Counterfeit & Gray-Market Feeds</span>
+            </div>
+            <h1 class="hero-title">Enterprise Shopee Data Feeds for Global Consumer Electronics &amp; Retail Leaders</h1>
+            <p class="hero-subheadline">NodusData equips global brands—across consumer electronics, mobile devices, appliances, beauty, and FMCG—with structured, audit-ready Shopee marketplace intelligence. Detect counterfeit SKUs, gray-market parallel imports, and unauthorized resellers across all 12 Shopee domains.</p>
+            <div class="hero-cta-group">
+              <a class="btn btn-lg btn-primary btn-glow" href="#contact" id="btn-open-modal-hero">
+                <i class="fa-solid fa-key"></i>
+                <span>Request Brand Protection Sample</span>
+              </a>
+              <a class="btn btn-lg btn-secondary" href="#schema">
+                <i class="fa-solid fa-code"></i>
+                <span>View JSON Payload</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-right text-center">
+            <div class="glass-card p-4">
+              <div class="metric-icon-wrapper mb-3" style="margin:0 auto 1rem;">
+                <i class="fa-solid fa-shield-halved text-accent" style="font-size:2.4rem;"></i>
+              </div>
+              <h2 style="font-size: 1.45rem;">Audit-Ready Seller Attribution</h2>
+              <p class="text-secondary mt-3">Capture exact shop_id, account username, shop_location, brand_id flags, and pricing evidence for takedown workflows.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">BRAND PROTECTION CAPABILITIES</div>
+          <h2 class="section-title">End-to-End Marketplace Visibility for Brand Teams</h2>
+          <p class="section-subtitle">Built for global brand protection managers, IP legal counsel, and regional e-commerce directors.</p>
+        </div>
+        <div class="why-us-grid">
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <h3>Counterfeit &amp; IP Leak Detection</h3>
+          <p>Flag unverified sellers using trademarked titles or product imagery at suspiciously low price thresholds relative to official Shopee Mall listings.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-earth-americas"></i></div>
+          <h3>Gray-Market &amp; Cross-Border Tracking</h3>
+          <p>Inspect <code>cb_option</code> (cross-border) and <code>shop_location</code> fields to spot unauthorized cross-region imports undercutting local distributors.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-store-slash"></i></div>
+          <h3>Official vs. Rogue Seller Audits</h3>
+          <p>Compare <code>is_official_shop</code> and <code>is_shopee_verified</code> statuses against your authorized distributor whitelist.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          <h3>Automated S3, GCS &amp; Webhook Delivery</h3>
+          <p>Stream daily or hourly Parquet, CSV, or raw <code>get_pc</code> JSON datasets straight into your legal enforcement or BI stack.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="coverage">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">MARKET COVERAGE &amp; ROUTING</div>
+          <h2 class="section-title">Global 12-Market Brand Surveillance &amp; Delivery Modes</h2>
+          <p class="section-subtitle">Monitor every active Shopee domain from a unified schema via REST API or zero-code cloud buckets.</p>
+        </div>
+        <div class="glass-card data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr><th>Region / Channel</th><th>Currency</th><th>Routing / Localization</th><th>Extracted Signals</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>Latin America (BR, MX, AR)</strong></td><td>BRL, MXN, ARS</td><td>12x Installments &amp; Local CEP/CP</td><td>Cross-border vs. local distributor tracking</td></tr>
+            <tr><td><strong>Southeast Asia Core (SG, MY, TH, PH, VN, ID)</strong></td><td>SGD, MYR, THB, PHP, VND, IDR</td><td>Shopee Mall &amp; Official Store flags</td><td>Counterfeit detection &amp; gray-market arbitrage</td></tr>
+            <tr><td><strong>Emerging SEA &amp; East Asia (KH, LA, TW)</strong></td><td>USD, LAK, TWD</td><td>7-Eleven/CVS &amp; Cross-border</td><td>Trademark keyword sweeps &amp; seller scoring</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schema">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">API PAYLOAD &amp; SCHEMA</div>
+          <h2 class="section-title">Sample Request &amp; JSON Response Schema</h2>
+          <p class="section-subtitle">Clean, predictable JSON returned via REST API or delivered in bulk to S3, GCS, or Snowflake.</p>
+        </div>
+        <div class="code-block-card glass-card">
+          <h3 class="mb-3"><i class="fa-solid fa-terminal text-accent"></i> cURL Request Example</h3>
+          <pre>curl -X GET &quot;https://api.nodusdatahq.com/v1/shopee/product?market=id&amp;item_id=26544750990&amp;shop_id=440707495&quot; \
+  -H &quot;Authorization: Bearer YOUR_NODUSDATA_API_KEY&quot; \
+  -H &quot;Accept: application/json&quot;</pre>
+          <h3 class="mt-4 mb-3"><i class="fa-solid fa-brackets-curly text-accent"></i> Sample JSON Response</h3>
+          <pre>{
+  &quot;item_id&quot;: 26544750990,
+  &quot;shop_id&quot;: 440707495,
+  &quot;brand&quot;: &quot;Samsung&quot;,
+  &quot;brand_id&quot;: 1695294,
+  &quot;cb_option&quot;: 0,
+  &quot;shop_location&quot;: &quot;São Paulo&quot;,
+  &quot;currency&quot;: &quot;BRL&quot;,
+  &quot;price_normalized&quot;: 1158.42,
+  &quot;price_before_discount_normalized&quot;: 1357.00,
+  &quot;shop_detailed&quot;: {
+    &quot;shopid&quot;: 440707495,
+    &quot;account&quot;: { &quot;username&quot;: &quot;wdclcomercio&quot; },
+    &quot;is_official_shop&quot;: false,
+    &quot;is_shopee_verified&quot;: false
+  }
+}</pre>
+        </div>
+        <div class="glass-card data-table-wrapper mt-4">
+          <h3 class="mb-3">Key Extracted Fields</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>brand / brand_id</code></td><td>String / Integer</td><td>Declared brand metadata and Shopee internal brand ID</td></tr>
+            <tr><td><code>cb_option</code></td><td>Integer</td><td>Indicates cross-border seller (1) vs. domestic merchant (0)</td></tr>
+            <tr><td><code>shop_detailed.is_official_shop</code></td><td>Boolean</td><td>Confirms whether merchant is an official Shopee Mall store</td></tr>
+            <tr><td><code>shop_location</code></td><td>String</td><td>Merchant dispatch city/region for gray-market tracing</td></tr>
+            <tr><td><code>product_images.images[]</code></td><td>Array[String]</td><td>Image asset hashes for visual counterfeit matching</td></tr>
+            <tr><td><code>shop_vouchers[]</code></td><td>Array[Object]</td><td>Store coupons concealing below-MSRP effective prices</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">TRANSPARENT PRICING &amp; SLA</div>
+          <h2 class="section-title">Success-Only Billing &amp; Guaranteed Uptime</h2>
+          <p class="section-subtitle">Dedicated market feeds and REST API keys are billed at a fixed $5.00 per 1,000 successful HTTP 200 requests, with zero volume markups.</p>
+        </div>
+        <div class="why-us-grid">
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-tag"></i></div>
+            <h3>$5 / 1,000 Requests</h3>
+            <p>Pay strictly for HTTP 200 validated JSON responses. Blocked retries and anti-bot challenges cost $0.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-server"></i></div>
+            <h3>99.5% Availability SLA</h3>
+            <p>Continuous automated monitoring across regional proxy pools with automatic failover.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+            <h3>&lt; 1 Hour Support</h3>
+            <p>Direct engineering response for API onboarding, custom field parsing, and S3 bucket configuration.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>&lt; 4 Hour Critical SLA</h3>
+            <p>Rapid remediation commitment whenever upstream marketplaces adjust anti-bot signatures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="section-title">Technical &amp; Billing FAQs</h2>
+        </div>
+        <div class="faq-stack">
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>How does NodusData distinguish authorized distributors from rogue sellers?</span></h3>
+          <p>Each payload includes shop_id, account.username, is_official_shop, is_shopee_verified, and cb_option so your compliance rules can match against your authorized reseller list.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Can we detect hidden coupon discounts used to hide counterfeit or grey-market pricing?</span></h3>
+          <p>Yes. We extract shop_vouchers[] and promotion_info in addition to headline prices so you see the true effective checkout price.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>How is historical evidence delivered for legal takedowns?</span></h3>
+          <p>Hourly or daily snapshots can be archived directly to your AWS S3 or Google Cloud Storage bucket in Parquet or raw JSON with UTC timestamps.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Do you only monitor public marketplace listings?</span></h3>
+          <p>Yes. NodusData collects strictly public commercial listing metadata without accessing private consumer accounts.</p>
+        </div>
+        </div>
+        <div class="related-links-grid mt-4">
+          <a class="related-link-pill" href="shopee-map-compliance-monitoring.html">MAP Compliance Monitoring <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="shopee-price-intelligence-repricing-api.html">Dynamic Repricing API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="docs/shopee-get-pc-json-schema.html">get_pc JSON Schema Guide <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="shopee-brazil-api.html">Shopee Brazil API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="shopee-indonesia-api.html">Shopee Indonesia API <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-container">
+        <div class="contact-card glass-card">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="section-tag">ENTERPRISE BRAND DESK</div>
+              <h2 class="contact-title">Protect Your Brand Across 12 Shopee Markets</h2>
+              <p class="contact-text">Request a sample brand audit for your SKUs across Shopee Southeast Asia, Latin America, and Taiwan.</p>
+              <div class="contact-email-wrapper">
+                <span class="email-label">Official Contact</span>
+                <div class="email-display-box">
+                  <i class="fa-regular fa-envelope"></i>
+                  <!--email_off--><span class="email-text">contact@nodusdatahq.com</span><!--/email_off-->
+                </div>
+              </div>
+            </div>
+            <div class="contact-action-col text-center">
+              <h3>Instant Sandbox Key Provisioning</h3>
+              <p class="mb-4">Speak directly with our data engineering team—under 1 hour response.</p>
+              <button class="btn btn-lg btn-primary btn-glow btn-block" id="btn-open-modal">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Open Enterprise Brand Inquiry</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="contact-modal">
+    <div class="modal-card glass-card">
+      <button aria-label="Close modal" class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h3 class="modal-title">Enterprise Brand Protection Inquiry</h3>
+        <p class="modal-subtitle">Configure automated brand surveillance & counterfeit data feeds.</p>
+      </div>
+      <form class="modal-form" id="enterprise-inquiry-form">
+        <div class="form-group">
+          <label class="form-label" for="modal-name">Company / Name</label>
+          <input class="form-input" id="modal-name" name="name" placeholder="e.g. Acme Analytics" required="" type="text"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-email">Work Email</label>
+          <input class="form-input" id="modal-email" name="email" placeholder="team@company.com" required="" type="email"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-market">Target Shopee Regions</label>
+          <select class="form-select" id="modal-market" name="market" required="">
+            <option disabled="" selected="" value="">Select Primary Market</option>
+              <option value="All 12 Global Markets">All 12 Global Shopee Markets</option>
+              <option value="Southeast Asia Region">Southeast Asia (SG, MY, TH, PH, VN, ID, KH, LA)</option>
+              <option value="Latin America Region">Latin America (BR, MX, AR)</option>
+              <option value="East Asia Region">East Asia (Taiwan)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-message">Volume &amp; Delivery Requirements</label>
+          <textarea class="form-textarea" id="modal-message" name="message" placeholder="Specify target volume and preferred delivery (REST API, S3, GCS, Webhook)..." required="" rows="3"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Submit Inquiry</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Inquiry sent to contact@nodusdatahq.com!</span>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="index.html">
+          <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+          <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+        </a>
+        <p class="footer-tagline">Enterprise-grade live product intelligence across global e-commerce marketplaces with complete PDP get_pc raw JSON coverage.</p>
+      </div>
+      <div class="footer-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; width: 100%;">
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Enterprise Solutions</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="shopee-enterprise-brand-protection.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Brand Protection &amp; Counterfeits</a></li>
+            <li><a href="shopee-map-compliance-monitoring.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">MAP Compliance Monitoring</a></li>
+            <li><a href="shopee-price-intelligence-repricing-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Price Intelligence &amp; Repricing API</a></li>
+            <li><a href="shopee-data-for-scraping-vendors-daas.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">White-Label Scraping DaaS</a></li>
+            <li><a href="shopee-market-intelligence-hedge-funds.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Alternative Data for Hedge Funds</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Regional Shopee APIs</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;">
+            <li><a href="shopee-brazil-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Brazil</a></li>
+            <li><a href="shopee-mexico-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Mexico</a></li>
+            <li><a href="shopee-argentina-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Argentina</a></li>
+            <li><a href="shopee-singapore-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Singapore</a></li>
+            <li><a href="shopee-malaysia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Malaysia</a></li>
+            <li><a href="shopee-thailand-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Thailand</a></li>
+            <li><a href="shopee-philippines-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Philippines</a></li>
+            <li><a href="shopee-vietnam-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Vietnam</a></li>
+            <li><a href="shopee-indonesia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Indonesia</a></li>
+            <li><a href="shopee-cambodia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Cambodia</a></li>
+            <li><a href="shopee-laos-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Laos</a></li>
+            <li><a href="shopee-taiwan-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Taiwan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Multi-Marketplace APIs</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="amazon-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Amazon Scraper API</a></li>
+            <li><a href="walmart-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Walmart Scraper API</a></li>
+            <li><a href="ebay-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">eBay Scraper API</a></li>
+            <li><a href="tiktok-shop-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">TikTok Shop API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Company, Docs &amp; Legal</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="docs/index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Developer Documentation</a></li>
+            <li><a href="docs/shopee-get-pc-json-schema.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">get_pc JSON Schema Guide</a></li>
+            <li><a href="docs/nodusdata-vs-bright-data-apify-oxylabs.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Scraping API Comparison</a></li>
+            <li><a href="about.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">About NodusData</a></li>
+            <li><a href="privacy.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Privacy Policy</a></li>
+            <li><a href="terms.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Terms of Service &amp; SLA</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <p class="copyright" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">© 2026 NodusData Enterprise. All rights reserved.</p>
+    </div>
+    <div class="footer-disclaimer text-center" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted);">
+      <p><i class="fa-solid fa-shield-halved text-accent"></i> <strong>Independent Data Provider Disclaimer:</strong> NodusData is an independent third-party market intelligence and web data extraction provider. All third-party platform names, trademarks, and logos belong to their respective owners and are referenced strictly for identification and formatting capabilities.</p>
+    </div>
+  </div>
 </footer>
-<script src="script.js"></script>
+  <script defer="" src="script.js"></script>
 </body>
 </html>

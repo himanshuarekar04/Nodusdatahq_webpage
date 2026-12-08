@@ -1,306 +1,524 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Walmart Scraper API &amp; Real-Time Data Feed | NodusData</title>
-<meta content="Scrape Walmart product pricing, local store inventory, buy box status, and customer reviews in real time with high-speed REST API." name="description"/>
-<meta content="Walmart Scraper API, Walmart product data API, Walmart price monitoring tool, Walmart inventory API, Bright Data Walmart alternative, Oxylabs Walmart API alternative, NodusData HQ" name="keywords"/>
-<meta content="index, follow, noarchive" name="robots"/>
-<!-- Canonical URL -->
-<link href="https://nodusdatahq.com/walmart-scraper-api.html" rel="canonical"/>
-<!-- OpenGraph Meta Tags -->
-<meta content="Walmart Scraper API &amp; Real-Time Data Feed | NodusData" property="og:title"/>
-<meta content="Scrape Walmart product pricing, local store inventory, buy box status, and customer reviews in real time with high-speed REST API." property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="https://nodusdatahq.com/walmart-scraper-api.html" property="og:url"/>
-<!-- Favicons & Google Search Brand Icons -->
-<link href="favicon.png" rel="icon" sizes="512x512" type="image/png"/>
-<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="favicon.png" rel="shortcut icon"/>
-<link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
-<!-- JSON-LD Structured Data Suite -->
-<script type="application/ld+json">
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Walmart Scraper API & Store Pricing Feed | NodusData</title>
+  <meta content="Scrape Walmart product pricing, zip-code store inventory, Buy Box status, and 3P seller metrics in real time via REST API or S3 feeds starting at $5/1k requests." name="description"/>
+  <meta content="index, follow" name="robots"/>
+  <meta content="strict-origin-when-cross-origin" name="referrer"/>
+  <link href="https://nodusdatahq.com/walmart-scraper-api.html" rel="canonical"/>
+  <meta content="Walmart Scraper API & Store Pricing Feed | NodusData" property="og:title"/>
+  <meta content="Scrape Walmart product pricing, zip-code store inventory, Buy Box status, and 3P seller metrics in real time via REST API or S3 feeds starting at $5/1k requests." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://nodusdatahq.com/walmart-scraper-api.html" property="og:url"/>
+  <meta content="NodusData" property="og:site_name"/>
+  <meta content="https://nodusdatahq.com/og-image.png" property="og:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Walmart Scraper API & Store Pricing Feed | NodusData" name="twitter:title"/>
+  <meta content="Scrape Walmart product pricing, zip-code store inventory, Buy Box status, and 3P seller metrics in real time via REST API or S3 feeds starting at $5/1k requests." name="twitter:description"/>
+  <meta content="https://nodusdatahq.com/og-image.png" name="twitter:image"/>
+  <link href="favicon.png" rel="icon" sizes="512x512" type="image/png"/>
+  <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="favicon.ico" rel="alternate icon"/>
+  <link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+  <script type="application/ld+json">
   [
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Walmart Product Data Extraction API & Cloud Data Feeds",
-      "provider": {
-        "@type": "Organization",
-        "name": "NodusData HQ"
-      },
-      "serviceType": "E-Commerce Market Intelligence & Walmart Scraping API",
-      "areaServed": ["United States", "Canada", "Mexico"],
-      "description": "High-throughput dedicated REST API and direct cloud data feeds for Walmart product details, store-specific zip code pricing, and inventory counts."
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Walmart Product Data Extraction API & Cloud Data Feeds",
+    "provider": {
+      "@type": "Organization",
+      "name": "NodusData Enterprise",
+      "url": "https://nodusdatahq.com/"
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "NodusData Walmart API Engine",
-      "applicationCategory": "BusinessApplication",
-      "offers": {
-        "@type": "Offer",
+    "serviceType": "E-Commerce Market Intelligence & Walmart Scraping API",
+    "areaServed": [
+      "United States",
+      "Canada",
+      "Mexico"
+    ],
+    "description": "Scrape Walmart product pricing, zip-code store inventory, Buy Box status, and 3P seller metrics in real time via REST API or S3 feeds starting at $5/1k requests."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NodusData Walmart API Engine",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
         "price": "5.00",
         "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "5.00",
-          "priceCurrency": "USD",
-          "unitText": "1,000 successful requests"
-        }
+        "unitText": "1,000 successful requests (starting tier)"
       }
     }
-  ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I query the same Walmart SKU across multiple US zip codes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pass any 5-digit US zip code or specific Walmart store_id per request to capture regional store pricing and pickup inventory."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the Walmart API bypass PerimeterX / Akamai challenges?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All bot-mitigation challenges and residential IP rotation are handled internally before returning clean HTTP 200 JSON."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you extract 3P seller offers as well as 1P Walmart prices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Payloads include the Buy Box winner plus competing third-party seller offers, shipping fees, and Pro Seller flags."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are failed or blocked attempts billed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. You are billed strictly for successful HTTP 200 responses containing valid product data."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://nodusdatahq.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Multi-Marketplace APIs",
+        "item": "https://nodusdatahq.com/index.html#platforms"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Walmart Scraper API",
+        "item": "https://nodusdatahq.com/walmart-scraper-api.html"
+      }
+    ]
+  }
+]
   </script>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<link href="style.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="bg-radial-glow"></div>
-<header class="site-header" id="header">
-<div class="top-announcement-bar">
-<div class="announcement-container">
-<span class="announcement-badge"><i class="fa-solid fa-store"></i> WALMART DATA PIPELINE</span>
-<span class="announcement-text"><strong>High-Speed Walmart Product &amp; Zip-Code Pricing API</strong> at custom volume rates!</span>
-<a class="announcement-link" href="#contact">Get API Access <i class="fa-solid fa-arrow-right"></i></a>
-</div>
-</div>
-<div class="header-container">
-<a class="logo" href="index.html">
-<div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
-<span class="logo-text">Nodus<span class="logo-accent">Data HQ</span></span>
-</a>
-<nav class="main-nav" id="main-nav">
-<a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
-<a class="nav-link" href="#features">Features</a>
-<a class="nav-link" href="#coverage">Coverage</a>
-<a class="nav-link" href="#contact">Contact</a>
-</nav>
-<div class="header-actions">
-<button aria-label="Toggle navigation menu" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
-<a class="btn btn-primary btn-nav-contact" href="#contact">Request Walmart API Key</a>
-</div>
-</div>
-</header>
-<main>
-<!-- HERO SECTION -->
-<section class="hero-section" id="hero">
-<div class="hero-container">
-<div class="hero-left">
-<div class="hero-badge-pill">
-<i class="fa-solid fa-store badge-shield-icon"></i>
-<span class="badge-text-main">Enterprise Walmart Scraper API</span>
-<span class="badge-dot-sep">•</span>
-<span class="badge-text-sub">Zip-Code Localized Feeds</span>
-</div>
-<h1 class="hero-title">
-            Real-Time Walmart Product &amp; Store Pricing Scraping API
-          </h1>
-<p class="hero-subheadline">
-            Extract 99.8%+ accurate Walmart product data, store-specific localized pricing, pickup vs. delivery availability, stock levels, and marketplace seller metrics across Walmart US, Canada, &amp; Mexico.
-          </p>
-<div class="hero-cta-group">
-<a class="btn btn-lg btn-primary btn-glow" href="#contact" id="btn-open-modal-hero">
-<i class="fa-solid fa-key"></i>
-<span>Get Walmart API Credentials</span>
-</a>
-<a class="btn btn-lg btn-secondary" href="#features">
-<i class="fa-solid fa-cubes"></i>
-<span>View Data Capabilities</span>
-</a>
-</div>
-</div>
-<div class="hero-right text-center">
-<div class="glass-card p-4">
-<div class="metric-icon-wrapper mb-3" style="margin:0 auto 1rem;">
-<i class="fa-solid fa-store text-accent" style="font-size:2.5rem;"></i>
-</div>
-<h3>Localized Store Pricing</h3>
-<p class="text-secondary">Extract store-level zip code pricing and in-store stock availability seamlessly.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- FEATURES -->
-<section class="section" id="features">
-<div class="section-container">
-<div class="section-header text-center">
-<div class="section-tag">KEY CAPABILITIES</div>
-<h2 class="section-title">Why Enterprise Retailers Choose Our Walmart API</h2>
-<p class="section-subtitle">Digital shelf analytics and price monitoring engineered for high-concurrency enterprise pipelines.</p>
-</div>
-<div class="why-us-grid">
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-location-dot"></i></div>
-<h3>Zip-Code Localized Pricing</h3>
-<p>Pass specific postal codes to extract exact store-level pickup prices, local rollback deals, and regional inventory.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
-<h3>Fulfillment &amp; Delivery SLA</h3>
-<p>Track Walmart+ 2-hour delivery eligibility, freight shipping costs, and seller-fulfilled delivery windows.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-shop"></i></div>
-<h3>3P Seller Directory Data</h3>
-<p>Extract third-party seller attributes, Pro Seller badges, return policy terms, and seller review ratings.</p>
-</div>
-<div class="why-us-card glass-card">
-<div class="why-icon"><i class="fa-solid fa-database"></i></div>
-<h3>Automated Pipeline Delivery</h3>
-<p>Deliver untruncated Parquet, CSV, or raw JSON feeds directly to your AWS S3, Google Cloud Storage, or Snowflake data pipeline.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- CONTACT SECTION -->
-<section class="section contact-section" id="contact">
-<div class="section-container">
-<div class="contact-card glass-card">
-<div class="contact-grid">
-<div class="contact-info">
-<div class="section-tag">WALMART API DESK</div>
-<h2 class="contact-title">Get Production Walmart API Keys</h2>
-<p class="contact-text">
-                Discuss custom request volume tiers, sandbox credentials, or direct cloud pipeline integration for your Walmart data needs.
-              </p>
-<div class="contact-email-wrapper">
-<span class="email-label">Official Contact</span>
-<div class="email-display-box">
-<i class="fa-regular fa-envelope"></i>
-<!--email_off--><span class="email-text">contact@nodusdatahq.com</span><!--/email_off-->
-</div>
-</div>
-</div>
-<div class="contact-action-col text-center">
-<h3>Request Walmart API Credentials</h3>
-<p class="mb-4">Instant sandbox key provisioning &amp; custom volume quotes.</p>
-<button class="btn btn-lg btn-primary btn-glow btn-block" id="btn-open-modal">
-<i class="fa-solid fa-paper-plane"></i>
-<span>Open Walmart API Inquiry Form</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-</main>
-<!-- MODAL WINDOW -->
-<div class="modal-backdrop" id="contact-modal">
-<div class="modal-card glass-card">
-<button aria-label="Close modal" class="modal-close" id="modal-close">×</button>
-<div class="modal-header">
-<h3 class="modal-title">Walmart API Credentials Inquiry</h3>
-<p class="modal-subtitle">Configure dedicated Walmart REST API keys or S3 data feeds.</p>
-</div>
-<form class="modal-form" id="vendor-inquiry-form">
-<div class="form-group">
-<label class="form-label" for="modal-name">Company / Product Name</label>
-<input class="form-input" id="modal-name" name="name" placeholder="e.g. RetailPulse Analytics" required="" type="text"/>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-email">Business Email</label>
-<input class="form-input" id="modal-email" name="email" placeholder="partner@company.com" required="" type="email"/>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-market">Target Walmart Market</label>
-<select class="form-select" id="modal-market" name="market" required="">
-<option disabled="" selected="" value="">Select Primary Region</option>
-<option value="Walmart US">Walmart United States (walmart.com)</option>
-<option value="Walmart Canada">Walmart Canada (walmart.ca)</option>
-<option value="Walmart Mexico">Walmart Mexico (walmart.com.mx)</option>
-<option value="All Walmart Regions">All Walmart Regions</option>
-</select>
-</div>
-<div class="form-group">
-<label class="form-label" for="modal-message">Expected Request Volume &amp; Delivery Format</label>
-<textarea class="form-textarea" id="modal-message" name="message" placeholder="Specify your monthly volume requirements and delivery method (REST API, S3, Webhook)..." required="" rows="3"></textarea>
-</div>
-<button class="btn btn-primary btn-block" type="submit">
-<i class="fa-solid fa-paper-plane"></i>
-<span>Submit Walmart API Request</span>
-</button>
-</form>
-</div>
-</div>
-<div class="toast" id="toast">
-<i class="fa-solid fa-circle-check text-accent"></i>
-<span id="toast-message">Inquiry sent successfully!</span>
-</div>
-<footer class="site-footer">
-<div class="footer-container">
-<div class="footer-top">
-<div class="footer-brand">
-<a class="logo" href="index.html">
-<div class="logo-icon">
-<i class="fa-solid fa-circle-nodes"></i>
-</div>
-<span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
-</a>
-<p class="footer-tagline">Enterprise-grade live product intelligence across global e-commerce marketplaces with complete PDP get_pc raw JSON coverage.</p>
-</div>
-<div class="footer-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; width: 100%;">
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Enterprise Solutions</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="shopee-enterprise-brand-protection.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Brand Protection &amp; Counterfeits</a></li>
-<li><a href="shopee-map-compliance-monitoring.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">MAP Compliance Monitoring</a></li>
-<li><a href="shopee-price-intelligence-repricing-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Price Intelligence &amp; Repricing API</a></li>
-<li><a href="shopee-data-for-scraping-vendors-daas.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">White-Label Scraping DaaS</a></li>
-<li><a href="shopee-market-intelligence-hedge-funds.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Alternative Data for Hedge Funds</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Regional Shopee APIs</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;">
-<li><a href="shopee-brazil-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Brazil</a></li>
-<li><a href="shopee-mexico-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Mexico</a></li>
-<li><a href="shopee-argentina-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Argentina</a></li>
-<li><a href="shopee-singapore-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Singapore</a></li>
-<li><a href="shopee-malaysia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Malaysia</a></li>
-<li><a href="shopee-thailand-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Thailand</a></li>
-<li><a href="shopee-philippines-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Philippines</a></li>
-<li><a href="shopee-vietnam-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Vietnam</a></li>
-<li><a href="shopee-indonesia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Indonesia</a></li>
-<li><a href="shopee-cambodia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Cambodia</a></li>
-<li><a href="shopee-laos-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Laos</a></li>
-<li><a href="shopee-taiwan-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Taiwan</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Multi-Marketplace APIs</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="amazon-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Amazon Scraper API</a></li>
-<li><a href="walmart-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Walmart Scraper API</a></li>
-<li><a href="ebay-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">eBay Scraper API</a></li>
-<li><a href="tiktok-shop-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">TikTok Shop API</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Company &amp; Legal</h4>
-<ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
-<li><a href="index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Home / Data Platform</a></li>
-<li><a href="index.html#contact" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Contact Enterprise Sales</a></li>
-<li><a class="modal-trigger" data-modal="privacy" href="#privacy-modal" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Privacy Policy</a></li>
-<li><a class="modal-trigger" data-modal="terms" href="#terms-modal" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Terms of Service &amp; SLA</a></li>
-</ul>
-</div>
-</div>
-</div>
-<div class="footer-bottom" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-<p class="copyright" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">© 2026 NodusData Enterprise. All rights reserved.</p>
-</div>
-<div class="footer-disclaimer text-center" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted);">
-<p><i class="fa-solid fa-shield-halved text-accent"></i> <strong>Independent Data Provider Disclaimer:</strong> NodusData is an independent third-party market intelligence and web data extraction provider. All third-party platform names, trademarks, and logos belong to their respective owners and are referenced strictly for identification and formatting capabilities.</p>
-</div>
-</div>
+  <div class="bg-grid"></div>
+  <div class="bg-radial-glow"></div>
+  <header class="site-header" id="header">
+    <div class="top-announcement-bar">
+      <div class="announcement-container">
+        <span class="announcement-badge"><i class="fa-solid fa-store"></i> WALMART DATA PIPELINE</span>
+        <span class="announcement-text"><strong>Walmart Product &amp; Zip-Code Pricing API</strong> — starting at $5 / 1k successful requests with custom enterprise volume rates</span>
+        <a class="announcement-link" href="#contact">Get API Access <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="header-container">
+      <a class="logo" href="index.html">
+        <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+        <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a class="nav-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#coverage">Coverage</a>
+        <a class="nav-link" href="#schema">JSON Schema</a>
+        <a class="nav-link" href="#pricing">Pricing &amp; SLA</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button aria-label="Toggle navigation menu" class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        <a class="btn btn-primary btn-nav-contact" href="#contact">Request Walmart API Key</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section" id="hero">
+      <div class="hero-container">
+        <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep">/</span>
+          <a href="index.html#platforms">Multi-Marketplace APIs</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Walmart Scraper API</span>
+        </nav>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-badge-pill">
+              <i class="fa-solid fa-store badge-shield-icon"></i>
+              <span class="badge-text-main">Enterprise Walmart Scraper API</span>
+              <span class="badge-dot-sep">•</span>
+              <span class="badge-text-sub">Zip-Code & Store Inventory Feeds</span>
+            </div>
+            <h1 class="hero-title">Real-Time Walmart Product &amp; Store Pricing Scraping API</h1>
+            <p class="hero-subheadline">Extract 99.8%+ accurate Walmart US, Canada, and Mexico product data—including hyper-local store pricing, pickup vs. shipping availability, Rollback badges, Buy Box sellers, and 3P marketplace metrics via REST API or automated S3/Parquet delivery.</p>
+            <div class="hero-cta-group">
+              <a class="btn btn-lg btn-primary btn-glow" href="#contact" id="btn-open-modal-hero">
+                <i class="fa-solid fa-key"></i>
+                <span>Get Walmart API Credentials</span>
+              </a>
+              <a class="btn btn-lg btn-secondary" href="#schema">
+                <i class="fa-solid fa-code"></i>
+                <span>View JSON Payload</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-right text-center">
+            <div class="glass-card p-4">
+              <div class="metric-icon-wrapper mb-3" style="margin:0 auto 1rem;">
+                <i class="fa-solid fa-store text-accent" style="font-size:2.4rem;"></i>
+              </div>
+              <h2 style="font-size: 1.45rem;">Store-Level Zip Localization</h2>
+              <p class="text-secondary mt-3">Resolve exact Walmart Supercenter prices, aisle/pickup stock, and regional Rollback promotions by postal code.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">KEY CAPABILITIES</div>
+          <h2 class="section-title">Why Enterprise Retailers Choose Our Walmart API</h2>
+          <p class="section-subtitle">Digital shelf analytics and omnichannel store-price monitoring built for high-concurrency retail pipelines.</p>
+        </div>
+        <div class="why-us-grid">
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <h3>Zip-Code &amp; Store ID Pricing</h3>
+          <p>Pass a US/CA/MX postal code or store ID to capture local store prices, clearance markdowns, and in-store pickup stock.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+          <h3>Fulfillment &amp; Walmart+ SLA</h3>
+          <p>Track Walmart+ delivery eligibility, 2-day shipping windows, freight charges, and WFS (Walmart Fulfillment Services) indicators.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-shop"></i></div>
+          <h3>3P Seller &amp; Pro Seller Data</h3>
+          <p>Monitor third-party marketplace offers, Pro Seller badges, return windows, and Buy Box competitiveness per SKU.</p>
+        </div>
+        <div class="why-us-card glass-card">
+          <div class="why-icon"><i class="fa-solid fa-database"></i></div>
+          <h3>S3, GCS &amp; Snowflake Pipelines</h3>
+          <p>Stream daily or hourly Parquet, JSON, or CSV snapshots directly into your data warehouse with zero scraper upkeep.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="coverage">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">MARKET COVERAGE &amp; ROUTING</div>
+          <h2 class="section-title">Supported Walmart Regional Domains</h2>
+          <p class="section-subtitle">Dedicated session routing across North American Walmart e-commerce properties.</p>
+        </div>
+        <div class="glass-card data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr><th>Region / Channel</th><th>Currency</th><th>Routing / Localization</th><th>Extracted Signals</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>Walmart US (walmart.com)</strong></td><td>USD ($)</td><td>US Zip Code / Store ID</td><td>Store pickup, WFS, Rollback, 3P offers</td></tr>
+            <tr><td><strong>Walmart Canada (walmart.ca)</strong></td><td>CAD (C$)</td><td>CA Postal Code</td><td>Bilingual titles, Store availability, Seller ratings</td></tr>
+            <tr><td><strong>Walmart Mexico (walmart.com.mx)</strong></td><td>MXN ($)</td><td>MX Código Postal</td><td>MSI installments, Grocery vs. General Merchandise</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schema">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">API PAYLOAD &amp; SCHEMA</div>
+          <h2 class="section-title">Sample Request &amp; JSON Response Schema</h2>
+          <p class="section-subtitle">Clean, predictable JSON returned via REST API or delivered in bulk to S3, GCS, or Snowflake.</p>
+        </div>
+        <div class="code-block-card glass-card">
+          <h3 class="mb-3"><i class="fa-solid fa-terminal text-accent"></i> cURL Request Example</h3>
+          <pre>curl -X GET &quot;https://api.nodusdatahq.com/v1/walmart/product?domain=walmart.com&amp;item_id=501928374&amp;zip=72712&quot; \
+  -H &quot;Authorization: Bearer YOUR_NODUSDATA_API_KEY&quot; \
+  -H &quot;Accept: application/json&quot;</pre>
+          <h3 class="mt-4 mb-3"><i class="fa-solid fa-brackets-curly text-accent"></i> Sample JSON Response</h3>
+          <pre>{
+  &quot;item_id&quot;: &quot;501928374&quot;,
+  &quot;domain&quot;: &quot;walmart.com&quot;,
+  &quot;zip_code&quot;: &quot;72712&quot;,
+  &quot;store_id&quot;: &quot;100&quot;,
+  &quot;title&quot;: &quot;Ninja Foodi 8-Quart DualZone Air Fryer&quot;,
+  &quot;brand&quot;: &quot;Ninja&quot;,
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;current_price&quot;: 159.00,
+  &quot;was_price&quot;: 199.99,
+  &quot;is_rollback&quot;: true,
+  &quot;fulfillment&quot;: {
+    &quot;pickup_available&quot;: true,
+    &quot;shipping_available&quot;: true,
+    &quot;walmart_plus_eligible&quot;: true
+  },
+  &quot;seller_name&quot;: &quot;Walmart.com&quot;,
+  &quot;in_stock&quot;: true,
+  &quot;rating_star&quot;: 4.8,
+  &quot;reviews_count&quot;: 4912
+}</pre>
+        </div>
+        <div class="glass-card data-table-wrapper mt-4">
+          <h3 class="mb-3">Key Extracted Fields</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><code>item_id</code></td><td>String</td><td>Unique Walmart catalog item identifier (USItemId)</td></tr>
+            <tr><td><code>store_id / zip_code</code></td><td>String</td><td>Resolved Walmart Supercenter store and postal zone</td></tr>
+            <tr><td><code>current_price / was_price</code></td><td>Float</td><td>Active shelf price and strike-through reference price</td></tr>
+            <tr><td><code>is_rollback</code></td><td>Boolean</td><td>Flags active Walmart Rollback promotional pricing</td></tr>
+            <tr><td><code>fulfillment</code></td><td>Object</td><td>Pickup, delivery, and WFS / Walmart+ eligibility flags</td></tr>
+            <tr><td><code>offers[]</code></td><td>Array[Object]</td><td>Competing 3P marketplace offers and seller feedback scores</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">TRANSPARENT PRICING &amp; SLA</div>
+          <h2 class="section-title">Success-Only Billing &amp; Guaranteed Uptime</h2>
+          <p class="section-subtitle">Standard Walmart API tiers start at $5.00 per 1,000 successful HTTP 200 responses, with custom volume contracts for multi-zip store monitoring.</p>
+        </div>
+        <div class="why-us-grid">
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-tag"></i></div>
+            <h3>$5 / 1,000 Requests</h3>
+            <p>Pay strictly for HTTP 200 validated JSON responses. Blocked retries and anti-bot challenges cost $0.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-server"></i></div>
+            <h3>99.5% Availability SLA</h3>
+            <p>Continuous automated monitoring across regional proxy pools with automatic failover.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+            <h3>&lt; 1 Hour Support</h3>
+            <p>Direct engineering response for API onboarding, custom field parsing, and S3 bucket configuration.</p>
+          </div>
+          <div class="why-us-card glass-card">
+            <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>&lt; 4 Hour Critical SLA</h3>
+            <p>Rapid remediation commitment whenever upstream marketplaces adjust anti-bot signatures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <div class="section-tag">FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="section-title">Technical &amp; Billing FAQs</h2>
+        </div>
+        <div class="faq-stack">
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Can I query the same Walmart SKU across multiple US zip codes?</span></h3>
+          <p>Yes. Pass any 5-digit US zip code or specific Walmart store_id per request to capture regional store pricing and pickup inventory.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Does the Walmart API bypass PerimeterX / Akamai challenges?</span></h3>
+          <p>Yes. All bot-mitigation challenges and residential IP rotation are handled internally before returning clean HTTP 200 JSON.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Do you extract 3P seller offers as well as 1P Walmart prices?</span></h3>
+          <p>Yes. Payloads include the Buy Box winner plus competing third-party seller offers, shipping fees, and Pro Seller flags.</p>
+        </div>
+        <div class="faq-item-card glass-card">
+          <h3><i class="fa-solid fa-circle-question text-accent"></i> <span>Are failed or blocked attempts billed?</span></h3>
+          <p>Never. You are billed strictly for successful HTTP 200 responses containing valid product data.</p>
+        </div>
+        </div>
+        <div class="related-links-grid mt-4">
+          <a class="related-link-pill" href="index.html">Shopee Scraper API (Home) <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="amazon-scraper-api.html">Amazon Scraper API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="ebay-scraper-api.html">eBay Scraper API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="tiktok-shop-api.html">TikTok Shop API <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="related-link-pill" href="shopee-map-compliance-monitoring.html">MAP Compliance Monitoring <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-container">
+        <div class="contact-card glass-card">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="section-tag">WALMART API DESK</div>
+              <h2 class="contact-title">Get Production Walmart API Keys</h2>
+              <p class="contact-text">Configure store-level zip-code monitoring, sandbox credentials, or direct S3/Snowflake feeds for Walmart US, CA, and MX.</p>
+              <div class="contact-email-wrapper">
+                <span class="email-label">Official Contact</span>
+                <div class="email-display-box">
+                  <i class="fa-regular fa-envelope"></i>
+                  <!--email_off--><span class="email-text">contact@nodusdatahq.com</span><!--/email_off-->
+                </div>
+              </div>
+            </div>
+            <div class="contact-action-col text-center">
+              <h3>Instant Sandbox Key Provisioning</h3>
+              <p class="mb-4">Speak directly with our data engineering team—under 1 hour response.</p>
+              <button class="btn btn-lg btn-primary btn-glow btn-block" id="btn-open-modal">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Open Walmart API Inquiry Form</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="contact-modal">
+    <div class="modal-card glass-card">
+      <button aria-label="Close modal" class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h3 class="modal-title">Walmart API Credentials Inquiry</h3>
+        <p class="modal-subtitle">Configure dedicated Walmart REST API keys or S3 data feeds.</p>
+      </div>
+      <form class="modal-form" id="vendor-inquiry-form">
+        <div class="form-group">
+          <label class="form-label" for="modal-name">Company / Name</label>
+          <input class="form-input" id="modal-name" name="name" placeholder="e.g. Acme Analytics" required="" type="text"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-email">Work Email</label>
+          <input class="form-input" id="modal-email" name="email" placeholder="team@company.com" required="" type="email"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-market">Target Walmart Market</label>
+          <select class="form-select" id="modal-market" name="market" required="">
+            <option disabled="" selected="" value="">Select Primary Market</option>
+              <option value="Walmart US">Walmart United States (walmart.com)</option>
+              <option value="Walmart Canada">Walmart Canada (walmart.ca)</option>
+              <option value="Walmart Mexico">Walmart Mexico (walmart.com.mx)</option>
+              <option value="All North America">All Walmart North America Markets</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modal-message">Volume &amp; Delivery Requirements</label>
+          <textarea class="form-textarea" id="modal-message" name="message" placeholder="Specify target volume and preferred delivery (REST API, S3, GCS, Webhook)..." required="" rows="3"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Submit Inquiry</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Inquiry sent to contact@nodusdatahq.com!</span>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="index.html">
+          <div class="logo-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+          <span class="logo-text">Nodus<span class="logo-accent">Data</span></span>
+        </a>
+        <p class="footer-tagline">Enterprise-grade live product intelligence across global e-commerce marketplaces with complete PDP get_pc raw JSON coverage.</p>
+      </div>
+      <div class="footer-links-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; width: 100%;">
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Enterprise Solutions</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="shopee-enterprise-brand-protection.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Brand Protection &amp; Counterfeits</a></li>
+            <li><a href="shopee-map-compliance-monitoring.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">MAP Compliance Monitoring</a></li>
+            <li><a href="shopee-price-intelligence-repricing-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Price Intelligence &amp; Repricing API</a></li>
+            <li><a href="shopee-data-for-scraping-vendors-daas.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">White-Label Scraping DaaS</a></li>
+            <li><a href="shopee-market-intelligence-hedge-funds.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Alternative Data for Hedge Funds</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Regional Shopee APIs</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1rem;">
+            <li><a href="shopee-brazil-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Brazil</a></li>
+            <li><a href="shopee-mexico-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Mexico</a></li>
+            <li><a href="shopee-argentina-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Argentina</a></li>
+            <li><a href="shopee-singapore-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Singapore</a></li>
+            <li><a href="shopee-malaysia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Malaysia</a></li>
+            <li><a href="shopee-thailand-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Thailand</a></li>
+            <li><a href="shopee-philippines-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Philippines</a></li>
+            <li><a href="shopee-vietnam-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Vietnam</a></li>
+            <li><a href="shopee-indonesia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Indonesia</a></li>
+            <li><a href="shopee-cambodia-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Cambodia</a></li>
+            <li><a href="shopee-laos-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Laos</a></li>
+            <li><a href="shopee-taiwan-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Shopee Taiwan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Multi-Marketplace APIs</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="amazon-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Amazon Scraper API</a></li>
+            <li><a href="walmart-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Walmart Scraper API</a></li>
+            <li><a href="ebay-scraper-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">eBay Scraper API</a></li>
+            <li><a href="tiktok-shop-api.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">TikTok Shop API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 style="color: var(--text-primary); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Company, Docs &amp; Legal</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 1.8;">
+            <li><a href="docs/index.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Developer Documentation</a></li>
+            <li><a href="docs/shopee-get-pc-json-schema.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">get_pc JSON Schema Guide</a></li>
+            <li><a href="docs/nodusdata-vs-bright-data-apify-oxylabs.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Scraping API Comparison</a></li>
+            <li><a href="about.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">About NodusData</a></li>
+            <li><a href="privacy.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Privacy Policy</a></li>
+            <li><a href="terms.html" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">Terms of Service &amp; SLA</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <p class="copyright" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">© 2026 NodusData Enterprise. All rights reserved.</p>
+    </div>
+    <div class="footer-disclaimer text-center" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: var(--text-muted);">
+      <p><i class="fa-solid fa-shield-halved text-accent"></i> <strong>Independent Data Provider Disclaimer:</strong> NodusData is an independent third-party market intelligence and web data extraction provider. All third-party platform names, trademarks, and logos belong to their respective owners and are referenced strictly for identification and formatting capabilities.</p>
+    </div>
+  </div>
 </footer>
-<script src="script.js"></script>
+  <script defer="" src="script.js"></script>
 </body>
 </html>
